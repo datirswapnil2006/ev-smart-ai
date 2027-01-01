@@ -1,23 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import {
-  Send,
-  Plus,
-  Trash2,
-  Ticket,
-  Globe,
-  Bot,
-  User as UserIcon,
-  Sparkles,
-  Loader2,
-} from "lucide-react";
-import { chatAPI, SUPPORTED_LANGUAGES, ticketsAPI } from "../services/api";
-import { SUGGESTIONS_BY_LANGUAGE } from "../i18n/translations";
+import { Plus, Trash2, Ticket, Bot } from "lucide-react";
+import { chatAPI, ticketsAPI } from "../services/api";
+import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import { useToast } from "../context/ToastContext";
-import { PriorityBadge, SentimentBadge } from "../components/Badges";
+import ChatWindow from "../components/ChatWindow";
+import MessageComposer from "../components/MessageComposer";
 
 export default function ChatPage() {
+  const { user } = useAuth();
   const { language, setLanguage, t } = useLanguage();
   const { addToast } = useToast();
   const navigate = useNavigate();
@@ -27,9 +19,10 @@ export default function ChatPage() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [creatingTicket, setCreatingTicket] = useState(false);
   const [lastPrediction, setLastPrediction] = useState(null);
-  const endRef = useRef(null);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
     const cid = searchParams.get("conversation_id");
@@ -38,12 +31,13 @@ export default function ChatPage() {
         .getConversation(cid)
         .then((conv) => {
           setConversationId(conv.id);
-          setLanguage(conv.language || "English");
+          if (conv.language) setLanguage(conv.language);
           const mapped = conv.messages.map((m) => ({
             id: m.id,
             sender: m.sender,
             text: m.original_text,
             language: m.language,
+            timestamp: m.created_at,
             category: m.predicted_category,
             priority: m.predicted_priority,
             sentiment: m.predicted_sentiment,
@@ -55,26 +49,27 @@ export default function ChatPage() {
     }
   }, [searchParams]);
 
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, sending]);
-
   const handleNewConversation = () => {
     setConversationId(null);
     setMessages([]);
     setLastPrediction(null);
     setInput("");
+    setError("");
+    setConfirmClear(false);
   };
 
   const handleSend = async (overrideText) => {
     const textToSend = (overrideText ?? input).trim();
     if (!textToSend || sending) return;
 
+    setError("");
+    const nowIso = new Date().toISOString();
     const tempUserMsg = {
       id: Date.now(),
       sender: "customer",
       text: textToSend,
       language,
+      timestamp: nowIso,
     };
     setMessages((prev) => [...prev, tempUserMsg]);
     if (!overrideText) setInput("");
@@ -96,39 +91,44 @@ export default function ChatPage() {
           ...tempUserMsg,
           id: res.message_id,
           language: res.detected_language,
-          category: res.predicted_category,
-          priority: res.predicted_priority,
-          sentiment: res.sentiment,
-          confidence: res.confidence?.overall,
         },
         {
           id: res.message_id + 0.5,
           sender: "ai",
           text: res.ai_response,
           language: res.response_language,
+          timestamp: new Date().toISOString(),
           category: res.predicted_category,
           priority: res.predicted_priority,
           sentiment: res.sentiment,
           confidence: res.confidence?.overall,
-          confidenceDetail: res.confidence,
+          needsClarification: res.needs_clarification,
         },
       ]);
     } catch (err) {
-      addToast(err.response?.data?.detail || "Failed to reach EV Smart AI backend.", "error");
+      const msg = err.response?.data?.detail || "Failed to reach EV Smart AI backend.";
+      setError(msg);
+      addToast(msg, "error");
     } finally {
       setSending(false);
     }
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
+  const handleRegenerateLast = () => {
+    const customerMsgs = messages.filter((m) => m.sender === "customer");
+    const lastCustomer = customerMsgs[customerMsgs.length - 1];
+    if (lastCustomer && !sending) {
+      handleSend(lastCustomer.text);
     }
   };
 
   const handleCreateTicket = async () => {
     if (!lastPrediction || creatingTicket) return;
+    if (!user) {
+      addToast("Please sign in to create and track support tickets.", "info");
+      navigate("/login");
+      return;
+    }
     setCreatingTicket(true);
     try {
       const ticket = await ticketsAPI.create({
@@ -151,47 +151,33 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-8.5rem)] flex-col rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-      {/* Chat Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5 bg-slate-50/70">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
-            <Bot className="h-5 w-5" />
+    <div className="flex h-[calc(100vh-7.5rem)] flex-col rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+      {/* Compact Chat Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3 bg-slate-50/60">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
+            <Bot className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-slate-900">{t.chat.title}</h2>
-            <p className="text-xs text-slate-500">{t.chat.subtitle}</p>
+            <h3 className="text-sm font-bold text-slate-900">{t.chat.title}</h3>
+            <p className="text-[11px] text-slate-500">{t.chat.subtitle}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5">
-            <Globe className="h-4 w-4 text-blue-600" />
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              className="text-xs font-medium text-slate-700 bg-transparent focus:outline-none"
-              aria-label="Select preferred language"
-            >
-              {SUPPORTED_LANGUAGES.map((lang) => (
-                <option key={lang} value={lang}>
-                  {lang}
-                </option>
-              ))}
-            </select>
-          </div>
-
           <button
+            type="button"
             onClick={handleNewConversation}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-100"
           >
             <Plus className="h-3.5 w-3.5" /> {t.chat.newChat}
           </button>
 
           {messages.length > 0 && (
             <button
-              onClick={handleNewConversation}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-rose-600"
+              type="button"
+              onClick={() => setConfirmClear(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-100"
             >
               <Trash2 className="h-3.5 w-3.5" /> {t.chat.clear}
             </button>
@@ -199,9 +185,10 @@ export default function ChatPage() {
 
           {lastPrediction && (
             <button
+              type="button"
               onClick={handleCreateTicket}
               disabled={creatingTicket}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-blue-200"
             >
               <Ticket className="h-3.5 w-3.5" />
               {creatingTicket ? t.chat.creating : t.chat.createTicket}
@@ -210,116 +197,49 @@ export default function ChatPage() {
         </div>
       </div>
 
-      {/* Message Stream */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-5">
-        {messages.length === 0 ? (
-          <div className="mx-auto max-w-2xl py-8 text-center space-y-6">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-              <Sparkles className="h-7 w-7" />
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-slate-900">{t.chat.emptyTitle}</h3>
-              <p className="mt-1 text-sm text-slate-500">{t.chat.emptySubtitle}</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-              {(SUGGESTIONS_BY_LANGUAGE[language] || SUGGESTIONS_BY_LANGUAGE.English).map((s) => (
-                <button
-                  key={s}
-                  onClick={() => handleSend(s)}
-                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50/50 transition-colors"
-                >
-                  {s}
-                </button>
-              ))}
+      <ChatWindow
+        messages={messages}
+        sending={sending}
+        error={error}
+        onSelectSuggestion={(prompt) => handleSend(prompt)}
+        onRegenerateLast={handleRegenerateLast}
+      />
+
+      <MessageComposer
+        value={input}
+        onChange={setInput}
+        onSend={handleSend}
+        sending={sending}
+        onAttachText={(txt) => setInput(txt)}
+      />
+
+      {/* Confirmation Dialog for Clearing Chat */}
+      {confirmClear && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl border border-slate-200 space-y-4">
+            <h3 className="text-base font-bold text-slate-900">Clear conversation?</h3>
+            <p className="text-xs text-slate-500">
+              This will start a fresh chat window. Saved conversations remain available in My Conversations.
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmClear(false)}
+                className="rounded-lg border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleNewConversation}
+                className="rounded-lg bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+              >
+                Clear Chat
+              </button>
             </div>
           </div>
-        ) : (
-          messages.map((m) => (
-            <div
-              key={m.id}
-              className={`flex gap-3 ${m.sender === "customer" ? "justify-end" : "justify-start"}`}
-            >
-              {m.sender === "ai" && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white mt-1">
-                  <Bot className="h-4 w-4" />
-                </div>
-              )}
-
-              <div className={`max-w-xl space-y-2 ${m.sender === "customer" ? "items-end" : "items-start"}`}>
-                <div
-                  className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                    m.sender === "customer"
-                      ? "bg-blue-600 text-white rounded-br-sm"
-                      : "bg-slate-100 text-slate-900 rounded-bl-sm"
-                  }`}
-                >
-                  {m.text}
-                </div>
-
-                {m.sender === "ai" && m.category && (
-                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs shadow-xs">
-                    <span className="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
-                      {m.category}
-                    </span>
-                    <PriorityBadge priority={m.priority} />
-                    <SentimentBadge sentiment={m.sentiment} />
-                    <span className="text-slate-500">
-                      Lang: <strong className="text-slate-700">{m.language}</strong>
-                    </span>
-                    {typeof m.confidence === "number" && (
-                      <span className="text-slate-500">
-                        Confidence:{" "}
-                        <strong className="text-slate-800">{(m.confidence * 100).toFixed(1)}%</strong>
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {m.sender === "customer" && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-700 mt-1">
-                  <UserIcon className="h-4 w-4" />
-                </div>
-              )}
-            </div>
-          ))
-        )}
-
-        {sending && (
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white">
-              <Bot className="h-4 w-4" />
-            </div>
-            <div className="flex items-center gap-2 rounded-2xl bg-slate-100 px-4 py-3 text-sm text-slate-600">
-              <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
-              <span>{t.chat.analyzing}</span>
-            </div>
-          </div>
-        )}
-        <div ref={endRef} />
-      </div>
-
-      {/* Input Bar */}
-      <div className="border-t border-slate-100 p-4 bg-white">
-        <div className="flex items-end gap-3">
-          <textarea
-            rows={1}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={t.chat.placeholder}
-            className="flex-1 resize-none rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-          />
-          <button
-            onClick={() => handleSend()}
-            disabled={sending || !input.trim()}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 transition-colors"
-            aria-label="Send message"
-          >
-            <Send className="h-4 w-4" />
-          </button>
         </div>
-      </div>
+      )}
     </div>
   );
 }

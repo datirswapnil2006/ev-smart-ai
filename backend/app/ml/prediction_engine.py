@@ -20,7 +20,7 @@ from app.ml.preprocessing import clean_text, tokenize_text
 from app.ml.response_templates import get_response_template
 
 DEFAULT_MODELS_DIR = Path(__file__).resolve().parents[2] / "saved_models"
-LOW_CONFIDENCE_THRESHOLD = 0.45
+LOW_CONFIDENCE_THRESHOLD = 0.38
 NON_EV_CONFIDENCE_THRESHOLD = 0.58
 
 EV_DOMAIN_HINTS = frozenset(
@@ -197,8 +197,8 @@ class EVPredictionEngine:
 
         overall_conf = round((cat_conf + pri_conf + sen_conf) / 3.0, 4)
 
-        # 5. Low-confidence or unrelated non-EV text fallback
-        has_ev_hint = any(tok in EV_DOMAIN_HINTS for tok in tokens)
+        # 5. Low-confidence or unrelated non-EV English text fallback
+        has_ev_hint = (detected_lang != "English") or any(tok in EV_DOMAIN_HINTS for tok in tokens)
         effective_threshold = LOW_CONFIDENCE_THRESHOLD if has_ev_hint else NON_EV_CONFIDENCE_THRESHOLD
         if cat_conf < effective_threshold:
             return PredictionResult(

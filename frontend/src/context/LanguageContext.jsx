@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { TRANSLATIONS } from "../i18n/translations";
 import { SUPPORTED_LANGUAGES } from "../services/api";
 
@@ -10,6 +10,12 @@ export function LanguageProvider({ children }) {
     return SUPPORTED_LANGUAGES.includes(saved) ? saved : "English";
   });
 
+  const isRTL = language === "Persian";
+
+  useEffect(() => {
+    document.documentElement.dir = isRTL ? "rtl" : "ltr";
+  }, [isRTL]);
+
   const setLanguage = (lang) => {
     if (!SUPPORTED_LANGUAGES.includes(lang)) return;
     localStorage.setItem("ev_default_lang", lang);
@@ -19,7 +25,7 @@ export function LanguageProvider({ children }) {
   const t = TRANSLATIONS[language] || TRANSLATIONS.English;
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, isRTL, t }}>
       {children}
     </LanguageContext.Provider>
   );

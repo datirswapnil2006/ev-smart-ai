@@ -1,4 +1,4 @@
-"""AI Support Chat and Conversation History routes."""
+"""AI Support Chat and Conversation History routes with Guest & Authenticated isolation."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from app.database import get_db
 from app.models import Conversation, Message, ModelPrediction, User
 from app.schemas.schemas import ChatRequest, ChatResponse, ConversationOut, MessageOut
 from app.services.ml_service import get_prediction_engine
-from app.utils.security import get_optional_user
+from app.utils.security import get_current_user, get_optional_user
 
 router = APIRouter(prefix="/api", tags=["Chat & Conversations"])
 
@@ -51,19 +51,51 @@ def chat_with_ai(
     engine = get_prediction_engine()
     pred = engine.predict(payload.message, preferred_language=payload.preferred_language)
 
+    # Guest users receive temporary in-session ML responses without DB persistence
+    if current_user is None:
+        return ChatResponse(
+            conversation_id=0,
+            message_id=0,
+            original_message=pred.original_message,
+            ai_response=pred.suggested_response,
+            predicted_category=pred.predicted_category,
+            predicted_priority=pred.predicted_priority,
+            sentiment=pred.predicted_sentiment,
+            detected_language=pred.detected_language,
+            response_language=pred.response_language,
+            confidence={
+                "category": pred.category_confidence,
+                "priority": pred.priority_confidence,
+                "sentiment": pred.sentiment_confidence,
+                "overall": pred.overall_confidence,
+            },
+            needs_clarification=pred.needs_clarification,
+            is_supported_language=pred.is_supported_language,
+            status=pred.status,
+        )
+
     conv: Optional[Conversation] = None
-    if payload.conversation_id is not None:
+    if payload.conversation_id is not None and payload.conversation_id > 0:
         conv = db.query(Conversation).filter(Conversation.id == payload.conversation_id).first()
         if conv is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Conversation not found",
             )
+        if conv.user_id != current_user.id and current_user.role != "admin":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Not authorized to access this conversation",
+            )
 
     if conv is None:
-        title_snippet = (payload.message.strip()[:60] + "...") if len(payload.message.strip()) > 60 else payload.message.strip()
+        title_snippet = (
+            (payload.message.strip()[:60] + "...")
+            if len(payload.message.strip()) > 60
+            else payload.message.strip()
+        )
         conv = Conversation(
-            user_id=current_user.id if current_user else None,
+            user_id=current_user.id,
             title=title_snippet or "New EV Support Chat",
             language=pred.response_language,
         )
@@ -128,27 +160,39 @@ def chat_with_ai(
 @router.get("/conversations", response_model=List[ConversationOut])
 def list_conversations(
     db: Session = Depends(get_db),
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ) -> List[ConversationOut]:
     query = db.query(Conversation)
-    if current_user and current_user.role != "admin":
+    if current_user.role != "admin":
         query = query.filter(Conversation.user_id == current_user.id)
     conversations = query.order_by(Conversation.updated_at.desc()).limit(50).all()
     return [_serialize_conversation(c) for c in conversations]
 
 
 @router.get("/conversations/{conversation_id}", response_model=ConversationOut)
-def get_conversation(conversation_id: int, db: Session = Depends(get_db)) -> ConversationOut:
+def get_conversation(
+    conversation_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> ConversationOut:
     conv = db.query(Conversation).filter(Conversation.id == conversation_id).first()
     if not conv:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found")
+    if conv.user_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
     return _serialize_conversation(conv)
 
 
 @router.delete("/conversations/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_conversation(conversation_id: int, db: Session = Depends(get_db)) -> None:
+def delete_conversation(
+    conversation_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> None:
     conv = db.query(Conversation).filter(Conversation.id == conversation_id).first()
     if not conv:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found")
+    if conv.user_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
     db.delete(conv)
     db.commit()

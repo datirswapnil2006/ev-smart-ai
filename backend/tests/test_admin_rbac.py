@@ -60,10 +60,11 @@ def rbac_client(tmp_path):
 def test_admin_endpoints_enforce_rbac(rbac_client):
     client, cust_token, admin_token = rbac_client
 
-    # Create a ticket first
+    # Create a ticket as customer first
     t_resp = client.post(
         "/api/tickets",
         json={"subject": "Motor noise", "description": "Motor makes whining noise above 60 km/h."},
+        headers={"Authorization": f"Bearer {cust_token}"},
     )
     tid = t_resp.json()["id"]
 

@@ -1,4 +1,4 @@
-"""Support Tickets CRUD routes."""
+"""Support Tickets CRUD routes with strict user authentication & ownership checks."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from app.schemas.schemas import (
     TicketUpdateRequest,
 )
 from app.services.ml_service import get_prediction_engine
-from app.utils.security import get_optional_user, require_admin
+from app.utils.security import get_current_user, require_admin
 
 router = APIRouter(prefix="/api/tickets", tags=["Support Tickets"])
 
@@ -26,9 +26,8 @@ router = APIRouter(prefix="/api/tickets", tags=["Support Tickets"])
 def create_ticket(
     payload: TicketCreateRequest,
     db: Session = Depends(get_db),
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ) -> TicketOut:
-    # If category/priority/sentiment are omitted, infer them from the custom ML engine
     category = payload.category
     priority = payload.priority
     sentiment = payload.sentiment
@@ -49,8 +48,8 @@ def create_ticket(
 
     ticket = SupportTicket(
         ticket_code=ticket_code,
-        user_id=current_user.id if current_user else None,
-        conversation_id=payload.conversation_id,
+        user_id=current_user.id,
+        conversation_id=payload.conversation_id if payload.conversation_id and payload.conversation_id > 0 else None,
         category_id=cat_row.id if cat_row else None,
         subject=payload.subject.strip(),
         description=payload.description.strip(),
@@ -67,17 +66,6 @@ def create_ticket(
     return TicketOut.model_validate(ticket)
 
 
-@router.patch("/{ticket_id}/admin", response_model=TicketOut)
-def admin_update_ticket(
-    ticket_id: int,
-    payload: TicketUpdateRequest,
-    db: Session = Depends(get_db),
-    _admin: User = Depends(require_admin),
-) -> TicketOut:
-    """Role-protected administrator ticket management endpoint."""
-    return update_ticket(ticket_id=ticket_id, payload=payload, db=db)
-
-
 @router.get("", response_model=TicketListResponse)
 def list_tickets(
     search: Optional[str] = Query(default=None),
@@ -88,14 +76,12 @@ def list_tickets(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ) -> TicketListResponse:
     query = db.query(SupportTicket)
 
-    if current_user and current_user.role != "admin":
-        query = query.filter(
-            or_(SupportTicket.user_id == current_user.id, SupportTicket.user_id.is_(None))
-        )
+    if current_user.role != "admin":
+        query = query.filter(SupportTicket.user_id == current_user.id)
 
     if search:
         like_term = f"%{search.strip()}%"
@@ -132,10 +118,16 @@ def list_tickets(
 
 
 @router.get("/{ticket_id}", response_model=TicketOut)
-def get_ticket(ticket_id: int, db: Session = Depends(get_db)) -> TicketOut:
+def get_ticket(
+    ticket_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> TicketOut:
     ticket = db.query(SupportTicket).filter(SupportTicket.id == ticket_id).first()
     if not ticket:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Support ticket not found")
+    if ticket.user_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
     return TicketOut.model_validate(ticket)
 
 
@@ -144,10 +136,13 @@ def update_ticket(
     ticket_id: int,
     payload: TicketUpdateRequest,
     db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ) -> TicketOut:
     ticket = db.query(SupportTicket).filter(SupportTicket.id == ticket_id).first()
     if not ticket:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Support ticket not found")
+    if ticket.user_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
 
     if payload.status is not None:
         ticket.status = payload.status
@@ -168,7 +163,7 @@ def admin_update_ticket(
     ticket_id: int,
     payload: TicketUpdateRequest,
     db: Session = Depends(get_db),
-    _admin: User = Depends(require_admin),
+    current_user: User = Depends(require_admin),
 ) -> TicketOut:
     """Role-protected administrator ticket management endpoint."""
-    return update_ticket(ticket_id=ticket_id, payload=payload, db=db)
+    return update_ticket(ticket_id=ticket_id, payload=payload, db=db, current_user=current_user)

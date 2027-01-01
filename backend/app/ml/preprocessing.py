@@ -47,9 +47,40 @@ EV_PROTECTED_TOKENS = frozenset(
 
 # Keep word characters across all Unicode scripts, combining marks,
 # Indic (\u0900-\u0d7f) and Persian/Arabic (\u0600-\u06ff) characters, digits, %, and whitespace.
-_PUNCT_RE = re.compile(r"[^\w\s%\u0600-\u06FF\u0900-\u0D7F]", flags=re.UNICODE)
+_PUNCT_RE = re.compile(r"[^\w\s%\u0600-\u06FF\u0750-\u077F\u0900-\u0D7F]", flags=re.UNICODE)
 _MULTI_SPACE_RE = re.compile(r"\s+")
-_TOKEN_RE = re.compile(r"[\w%\u0600-\u06FF\u0900-\u0D7F]+", flags=re.UNICODE)
+_TOKEN_RE = re.compile(r"[\w%\u0600-\u06FF\u0750-\u077F\u0900-\u0D7F]+", flags=re.UNICODE)
+
+# Persian/Arabic character normalization map
+_PERSIAN_CHAR_MAP = str.maketrans(
+    {
+        "\u064a": "\u06cc",  # Arabic Yeh (ي) -> Persian Yeh (ی)
+        "\u0649": "\u06cc",  # Alef Maksura (ى) -> Persian Yeh (ی)
+        "\u0643": "\u06a9",  # Arabic Kaf (ك) -> Persian Kaf (ک)
+        "\u0629": "\u0647",  # Teh Marbuta (ة) -> Heh (ه)
+        "\u0623": "\u0627",  # Alef with Hamza above -> Alef
+        "\u0625": "\u0627",  # Alef with Hamza below -> Alef
+        "\u0622": "\u0627",  # Alef with Madda -> Alef
+        "\u0624": "\u0648",  # Waw with Hamza -> Waw
+        "\u0626": "\u06cc",  # Yeh with Hamza -> Persian Yeh
+        "\u200c": " ",       # Zero-width non-joiner (ZWNJ) -> space for consistent tokenization
+        "\u060c": " ",       # Arabic/Persian comma (،)
+        "\u061b": " ",       # Arabic/Persian semicolon (؛)
+        "\u061f": " ",       # Arabic/Persian question mark (؟)
+        # Persian & Arabic-Indic digits -> ASCII digits
+        "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4",
+        "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9",
+        "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+        "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
+    }
+)
+_ARABIC_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670\u06D6-\u06ED]")
+
+
+def normalize_persian_arabic(text: str) -> str:
+    """Normalize Arabic/Persian character variants, diacritics, digits, and ZWNJ."""
+    text = _ARABIC_DIACRITICS_RE.sub("", text)
+    return text.translate(_PERSIAN_CHAR_MAP)
 
 
 def clean_text(
@@ -58,18 +89,21 @@ def clean_text(
     remove_english_stopwords: bool = True,
 ) -> str:
     """
-    Normalize and clean a customer support message while preserving Indic
-    combining marks, EV abbreviations, percentages, and negation words.
+    Normalize and clean a customer support message while preserving Indic/Persian
+    scripts, EV abbreviations, percentages, and negation words.
     """
     if not isinstance(text, str):
         return ""
 
-    # NFC normalization ensures consistent Unicode representation for Indic scripts
+    # NFC normalization ensures consistent Unicode representation for Indic/Persian scripts
     normalized = unicodedata.normalize("NFC", text).strip()
     if not normalized:
         return ""
 
-    # Lowercasing affects Latin characters safely without altering Indic scripts
+    # Normalize Arabic/Persian variants (ي->ی, ك->ک, ZWNJ, Persian punctuation/digits)
+    normalized = normalize_persian_arabic(normalized)
+
+    # Lowercasing affects Latin characters safely without altering Indic/Persian scripts
     normalized = normalized.lower()
 
     # Replace punctuation (keeping % and Indic/alphanumeric characters) with space
@@ -183,9 +217,13 @@ def prepare_splits_and_features(
     """
     processed = preprocess_dataframe(df)
 
-    # Stratify by category + language when possible so every language & category is balanced
+    # Stratify by category + language when every stratum has >= 3 samples; otherwise by category
     if "category" in processed.columns and "language" in processed.columns:
-        strat_key = processed["category"].astype(str) + "__" + processed["language"].astype(str)
+        candidate_key = processed["category"].astype(str) + "__" + processed["language"].astype(str)
+        if candidate_key.value_counts().min() >= 3:
+            strat_key = candidate_key
+        else:
+            strat_key = processed["category"].astype(str)
     elif "category" in processed.columns:
         strat_key = processed["category"].astype(str)
     else:
@@ -200,11 +238,11 @@ def prepare_splits_and_features(
 
     relative_val_size = val_size / (1.0 - test_size)
     if strat_key is not None:
-        strat_train_val = (
-            df_train_val["category"].astype(str) + "__" + df_train_val["language"].astype(str)
-            if "language" in df_train_val.columns
-            else df_train_val["category"].astype(str)
-        )
+        if "language" in df_train_val.columns:
+            tv_key = df_train_val["category"].astype(str) + "__" + df_train_val["language"].astype(str)
+            strat_train_val = tv_key if tv_key.value_counts().min() >= 2 else df_train_val["category"].astype(str)
+        else:
+            strat_train_val = df_train_val["category"].astype(str)
     else:
         strat_train_val = None
 

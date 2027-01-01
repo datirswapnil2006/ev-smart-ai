@@ -34,6 +34,11 @@ class UserUpdateRequest(BaseModel):
     vehicle_model: Optional[str] = Field(default=None, max_length=100)
 
 
+class ChangePasswordRequest(BaseModel):
+    current_password: str = Field(..., min_length=1, max_length=128)
+    new_password: str = Field(..., min_length=6, max_length=128)
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

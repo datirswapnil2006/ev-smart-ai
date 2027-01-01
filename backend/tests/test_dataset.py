@@ -36,6 +36,8 @@ EXPECTED_LANGUAGES = {
     "Malayalam",
     "Gujarati",
     "Punjabi",
+    "Turkish",
+    "Persian",
 }
 
 

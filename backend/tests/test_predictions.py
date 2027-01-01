@@ -54,7 +54,28 @@ def test_all_twelve_languages_detection_and_localized_response(language, message
     assert res.is_supported_language is True
     assert res.detected_language == language
     assert res.response_language == language
+    assert res.status == "ok"
+    assert res.overall_confidence > 0.0
     assert len(res.suggested_response) > 10
+
+
+def test_persian_battery_drain_and_arabic_normalization():
+    persian_msg = "باتری خودروی برقی من خیلی سریع خالی می‌شود. چه کاری باید انجام دهم؟"
+    res = engine.predict(persian_msg)
+    assert res.status == "ok"
+    assert res.detected_language == "Persian"
+    assert res.response_language == "Persian"
+    assert res.predicted_category == "Battery Issues"
+    assert res.predicted_priority in {"Medium", "High"}
+    assert res.predicted_sentiment == "Negative"
+    assert res.category_confidence > 0.4
+    assert res.overall_confidence > 0.4
+
+    # Arabic Yeh/Kaf variant normalization check
+    arabic_variant = "باتري خودروي برقي من خيلي سريع خالي ميشود؟"
+    res_var = engine.predict(arabic_variant)
+    assert res_var.detected_language == "Persian"
+    assert res_var.predicted_category == "Battery Issues"
 
 
 def test_edge_cases_empty_unclear_unsupported():

@@ -14,9 +14,11 @@ import {
 } from "lucide-react";
 import { analyticsAPI } from "../services/api";
 import { PriorityBadge, StatusBadge } from "../components/Badges";
+import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const { t } = useLanguage();
   const [summary, setSummary] = useState(null);
   const [health, setHealth] = useState(null);
@@ -25,7 +27,10 @@ export default function DashboardPage() {
 
   const fetchDashboard = () => {
     setLoading(true);
-    Promise.all([analyticsAPI.summary(), analyticsAPI.health()])
+    const reqs = user
+      ? [analyticsAPI.summary(), analyticsAPI.health()]
+      : [Promise.resolve(null), analyticsAPI.health()];
+    Promise.all(reqs)
       .then(([s, h]) => {
         setSummary(s);
         setHealth(h);
@@ -36,7 +41,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     fetchDashboard();
-  }, []);
+  }, [user]);
 
   if (loading) {
     return (

@@ -46,6 +46,7 @@ export const authAPI = {
   register: (data) => api.post("/api/auth/register", data).then((r) => r.data),
   me: () => api.get("/api/auth/me").then((r) => r.data),
   updateMe: (data) => api.patch("/api/auth/me", data).then((r) => r.data),
+  changePassword: (data) => api.post("/api/auth/change-password", data).then((r) => r.data),
 };
 
 export const chatAPI = {

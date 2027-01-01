@@ -1,10 +1,10 @@
 {
-  "trained_at_utc": "2027-01-01T03:30:12.637451+00:00",
-  "dataset_rows": 7282,
+  "trained_at_utc": "2027-01-01T07:00:59.833328+00:00",
+  "dataset_rows": 8360,
   "split_sizes": {
-    "train": 5096,
-    "val": 1093,
-    "test": 1093
+    "train": 5852,
+    "val": 1254,
+    "test": 1254
   },
   "num_features": 40000,
   "targets": {
@@ -20,97 +20,152 @@
       ],
       "validation_comparison": {
         "Logistic Regression": {
-          "accuracy": 0.7109,
-          "precision_weighted": 0.7151,
-          "recall_weighted": 0.7109,
-          "f1_weighted": 0.7102,
-          "f1_macro": 0.7129
+          "accuracy": 0.752,
+          "precision_weighted": 0.7606,
+          "recall_weighted": 0.752,
+          "f1_weighted": 0.7534,
+          "f1_macro": 0.755
         },
         "Multinomial Naive Bayes": {
-          "accuracy": 0.5416,
-          "precision_weighted": 0.5524,
-          "recall_weighted": 0.5416,
-          "f1_weighted": 0.5384,
-          "f1_macro": 0.542
+          "accuracy": 0.5917,
+          "precision_weighted": 0.6092,
+          "recall_weighted": 0.5917,
+          "f1_weighted": 0.5924,
+          "f1_macro": 0.5951
         },
         "Support Vector Machine": {
-          "accuracy": 0.7219,
-          "precision_weighted": 0.7242,
-          "recall_weighted": 0.7219,
-          "f1_weighted": 0.7209,
-          "f1_macro": 0.7233
+          "accuracy": 0.7679,
+          "precision_weighted": 0.7728,
+          "recall_weighted": 0.7679,
+          "f1_weighted": 0.7685,
+          "f1_macro": 0.7698
         },
         "Random Forest": {
-          "accuracy": 0.7859,
-          "precision_weighted": 0.7988,
-          "recall_weighted": 0.7859,
-          "f1_weighted": 0.7865,
-          "f1_macro": 0.7875
+          "accuracy": 0.7943,
+          "precision_weighted": 0.8042,
+          "recall_weighted": 0.7943,
+          "f1_weighted": 0.795,
+          "f1_macro": 0.7962
         }
       },
       "test_metrics": {
-        "accuracy": 0.785,
-        "precision_weighted": 0.8046,
-        "recall_weighted": 0.785,
-        "f1_weighted": 0.7869,
-        "f1_macro": 0.7889
+        "accuracy": 0.8038,
+        "precision_weighted": 0.8189,
+        "recall_weighted": 0.8038,
+        "f1_weighted": 0.806,
+        "f1_macro": 0.8081
       },
-      "test_classification_report": "                                 precision    recall  f1-score   support\n\n                 Battery Issues       0.89      0.71      0.79       182\n                Charging Issues       0.99      0.72      0.83       185\n            Payment and Billing       0.69      0.68      0.69       182\n        Service and Maintenance       0.63      0.83      0.72       180\nSoftware and Application Issues       0.75      0.81      0.78       198\n            Vehicle Performance       0.89      0.97      0.93       166\n\n                       accuracy                           0.78      1093\n                      macro avg       0.81      0.79      0.79      1093\n                   weighted avg       0.80      0.78      0.79      1093\n",
+      "test_classification_report": "                                 precision    recall  f1-score   support\n\n                 Battery Issues       0.92      0.75      0.83       209\n                Charging Issues       0.96      0.77      0.85       213\n            Payment and Billing       0.68      0.71      0.69       211\n        Service and Maintenance       0.66      0.84      0.74       205\nSoftware and Application Issues       0.77      0.80      0.79       224\n            Vehicle Performance       0.92      0.98      0.95       192\n\n                       accuracy                           0.80      1254\n                      macro avg       0.82      0.81      0.81      1254\n                   weighted avg       0.82      0.80      0.81      1254\n",
       "confusion_matrix": [
         [
-          129,
-          0,
-          14,
-          21,
-          15,
-          3
-        ],
-        [
-          11,
-          134,
-          10,
-          18,
-          11,
-          1
-        ],
-        [
-          1,
-          1,
-          124,
-          29,
-          21,
-          6
-        ],
-        [
-          3,
-          1,
-          19,
-          150,
-          4,
-          3
-        ],
-        [
-          0,
-          0,
-          12,
-          19,
-          160,
-          7
-        ],
-        [
-          1,
-          0,
-          1,
-          1,
+          156,
           2,
-          161
+          11,
+          20,
+          18,
+          2
+        ],
+        [
+          7,
+          163,
+          18,
+          13,
+          10,
+          2
+        ],
+        [
+          0,
+          2,
+          149,
+          35,
+          22,
+          3
+        ],
+        [
+          1,
+          0,
+          27,
+          172,
+          1,
+          4
+        ],
+        [
+          5,
+          3,
+          13,
+          19,
+          179,
+          5
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          189
         ]
       ],
       "language_wise_test": {
+        "Bengali": {
+          "samples": 14,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
         "English": {
           "samples": 1093,
-          "accuracy": 0.785,
-          "f1_weighted": 0.7869
+          "accuracy": 0.7823,
+          "f1_weighted": 0.7853
+        },
+        "Gujarati": {
+          "samples": 15,
+          "accuracy": 0.8667,
+          "f1_weighted": 0.8556
+        },
+        "Hindi": {
+          "samples": 12,
+          "accuracy": 0.8333,
+          "f1_weighted": 0.7778
+        },
+        "Kannada": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Malayalam": {
+          "samples": 12,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Marathi": {
+          "samples": 15,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Persian": {
+          "samples": 21,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Punjabi": {
+          "samples": 12,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Tamil": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Telugu": {
+          "samples": 13,
+          "accuracy": 0.9231,
+          "f1_weighted": 0.9179
+        },
+        "Turkish": {
+          "samples": 21,
+          "accuracy": 0.8571,
+          "f1_weighted": 0.8421
         }
       }
     },
@@ -124,78 +179,133 @@
       ],
       "validation_comparison": {
         "Logistic Regression": {
-          "accuracy": 0.828,
-          "precision_weighted": 0.8305,
-          "recall_weighted": 0.828,
-          "f1_weighted": 0.8274,
-          "f1_macro": 0.6757
+          "accuracy": 0.811,
+          "precision_weighted": 0.8131,
+          "recall_weighted": 0.811,
+          "f1_weighted": 0.8105,
+          "f1_macro": 0.7806
         },
         "Multinomial Naive Bayes": {
-          "accuracy": 0.6972,
-          "precision_weighted": 0.7128,
-          "recall_weighted": 0.6972,
-          "f1_weighted": 0.6827,
-          "f1_macro": 0.3752
+          "accuracy": 0.6715,
+          "precision_weighted": 0.7006,
+          "recall_weighted": 0.6715,
+          "f1_weighted": 0.6643,
+          "f1_macro": 0.5343
         },
         "Support Vector Machine": {
-          "accuracy": 0.839,
-          "precision_weighted": 0.8371,
-          "recall_weighted": 0.839,
-          "f1_weighted": 0.8313,
-          "f1_macro": 0.5392
+          "accuracy": 0.8437,
+          "precision_weighted": 0.8474,
+          "recall_weighted": 0.8437,
+          "f1_weighted": 0.8416,
+          "f1_macro": 0.8344
         },
         "Random Forest": {
-          "accuracy": 0.8554,
-          "precision_weighted": 0.8645,
-          "recall_weighted": 0.8554,
-          "f1_weighted": 0.8423,
-          "f1_macro": 0.6027
+          "accuracy": 0.8581,
+          "precision_weighted": 0.8666,
+          "recall_weighted": 0.8581,
+          "f1_weighted": 0.8527,
+          "f1_macro": 0.8132
         }
       },
       "test_metrics": {
-        "accuracy": 0.8618,
-        "precision_weighted": 0.8687,
-        "recall_weighted": 0.8618,
-        "f1_weighted": 0.8511,
-        "f1_macro": 0.5322
+        "accuracy": 0.8541,
+        "precision_weighted": 0.8627,
+        "recall_weighted": 0.8541,
+        "f1_weighted": 0.847,
+        "f1_macro": 0.8065
       },
-      "test_classification_report": "              precision    recall  f1-score   support\n\n    Critical       1.00      0.23      0.38        52\n        High       0.89      0.82      0.86       466\n         Low       0.00      0.00      0.00         5\n      Medium       0.84      0.96      0.90       570\n\n    accuracy                           0.86      1093\n   macro avg       0.68      0.50      0.53      1093\nweighted avg       0.87      0.86      0.85      1093\n",
+      "test_classification_report": "              precision    recall  f1-score   support\n\n    Critical       0.97      0.41      0.58        93\n        High       0.88      0.82      0.85       522\n         Low       0.94      0.91      0.92        64\n      Medium       0.82      0.95      0.88       575\n\n    accuracy                           0.85      1254\n   macro avg       0.90      0.77      0.81      1254\nweighted avg       0.86      0.85      0.85      1254\n",
       "confusion_matrix": [
         [
-          12,
-          21,
-          1,
-          18
-        ],
-        [
-          0,
-          382,
-          1,
-          83
-        ],
-        [
-          0,
+          38,
+          30,
           4,
-          0,
-          1
+          21
         ],
         [
           0,
-          20,
+          427,
+          0,
+          95
+        ],
+        [
+          0,
           2,
+          58,
+          4
+        ],
+        [
+          1,
+          26,
+          0,
           548
         ]
       ],
       "language_wise_test": {
+        "Bengali": {
+          "samples": 14,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
         "English": {
           "samples": 1093,
-          "accuracy": 0.8618,
-          "f1_weighted": 0.8511
+          "accuracy": 0.8381,
+          "f1_weighted": 0.8217
+        },
+        "Gujarati": {
+          "samples": 15,
+          "accuracy": 0.9333,
+          "f1_weighted": 0.9323
+        },
+        "Hindi": {
+          "samples": 12,
+          "accuracy": 0.9167,
+          "f1_weighted": 0.9121
+        },
+        "Kannada": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Malayalam": {
+          "samples": 12,
+          "accuracy": 0.9167,
+          "f1_weighted": 0.9121
+        },
+        "Marathi": {
+          "samples": 15,
+          "accuracy": 0.9333,
+          "f1_weighted": 0.9026
+        },
+        "Persian": {
+          "samples": 21,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Punjabi": {
+          "samples": 12,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Tamil": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Telugu": {
+          "samples": 13,
+          "accuracy": 0.9231,
+          "f1_weighted": 0.8889
+        },
+        "Turkish": {
+          "samples": 21,
+          "accuracy": 0.9524,
+          "f1_weighted": 0.9513
         }
       }
     },
     "sentiment": {
-      "best_model": "Random Forest",
+      "best_model": "Support Vector Machine",
       "classes": [
         "Negative",
         "Neutral",
@@ -203,64 +313,119 @@
       ],
       "validation_comparison": {
         "Logistic Regression": {
-          "accuracy": 0.989,
-          "precision_weighted": 0.9904,
-          "recall_weighted": 0.989,
-          "f1_weighted": 0.9897,
-          "f1_macro": 0.6878
+          "accuracy": 0.9777,
+          "precision_weighted": 0.9827,
+          "recall_weighted": 0.9777,
+          "f1_weighted": 0.9793,
+          "f1_macro": 0.8571
         },
         "Multinomial Naive Bayes": {
-          "accuracy": 0.9844,
-          "precision_weighted": 0.9827,
-          "recall_weighted": 0.9844,
-          "f1_weighted": 0.9805,
-          "f1_macro": 0.5312
+          "accuracy": 0.8971,
+          "precision_weighted": 0.9429,
+          "recall_weighted": 0.8971,
+          "f1_weighted": 0.9148,
+          "f1_macro": 0.6285
         },
         "Support Vector Machine": {
-          "accuracy": 0.989,
-          "precision_weighted": 0.99,
-          "recall_weighted": 0.989,
-          "f1_weighted": 0.9895,
-          "f1_macro": 0.6664
+          "accuracy": 0.9904,
+          "precision_weighted": 0.9909,
+          "recall_weighted": 0.9904,
+          "f1_weighted": 0.9903,
+          "f1_macro": 0.911
         },
         "Random Forest": {
-          "accuracy": 0.9899,
-          "precision_weighted": 0.991,
-          "recall_weighted": 0.9899,
-          "f1_weighted": 0.9903,
-          "f1_macro": 0.7037
+          "accuracy": 0.9769,
+          "precision_weighted": 0.9754,
+          "recall_weighted": 0.9769,
+          "f1_weighted": 0.9752,
+          "f1_macro": 0.8198
         }
       },
       "test_metrics": {
-        "accuracy": 0.9881,
-        "precision_weighted": 0.9888,
-        "recall_weighted": 0.9881,
-        "f1_weighted": 0.9883,
-        "f1_macro": 0.6394
+        "accuracy": 0.9888,
+        "precision_weighted": 0.9891,
+        "recall_weighted": 0.9888,
+        "f1_weighted": 0.989,
+        "f1_macro": 0.8989
       },
-      "test_classification_report": "              precision    recall  f1-score   support\n\n    Negative       1.00      1.00      1.00      1074\n     Neutral       0.42      0.56      0.48         9\n    Positive       0.50      0.40      0.44        10\n\n    accuracy                           0.99      1093\n   macro avg       0.64      0.65      0.64      1093\nweighted avg       0.99      0.99      0.99      1093\n",
+      "test_classification_report": "              precision    recall  f1-score   support\n\n    Negative       1.00      1.00      1.00      1169\n     Neutral       0.82      0.88      0.85        42\n    Positive       0.86      0.84      0.85        43\n\n    accuracy                           0.99      1254\n   macro avg       0.89      0.91      0.90      1254\nweighted avg       0.99      0.99      0.99      1254\n",
       "confusion_matrix": [
         [
-          1071,
-          2,
+          1167,
+          1,
           1
         ],
         [
-          1,
-          5,
-          3
+          0,
+          37,
+          5
         ],
         [
-          1,
-          5,
-          4
+          0,
+          7,
+          36
         ]
       ],
       "language_wise_test": {
+        "Bengali": {
+          "samples": 14,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
         "English": {
           "samples": 1093,
-          "accuracy": 0.9881,
-          "f1_weighted": 0.9883
+          "accuracy": 0.9872,
+          "f1_weighted": 0.9877
+        },
+        "Gujarati": {
+          "samples": 15,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Hindi": {
+          "samples": 12,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Kannada": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Malayalam": {
+          "samples": 12,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Marathi": {
+          "samples": 15,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Persian": {
+          "samples": 21,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Punjabi": {
+          "samples": 12,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Tamil": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Telugu": {
+          "samples": 13,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
+        },
+        "Turkish": {
+          "samples": 21,
+          "accuracy": 1.0,
+          "f1_weighted": 1.0
         }
       }
     }
