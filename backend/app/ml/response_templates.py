@@ -401,15 +401,100 @@ FALLBACK_TEMPLATES: Dict[str, Dict[str, str]] = {
 }
 
 
+# Context-aware response variations by priority/sentiment/symptom (100% custom NLP, no external LLM)
+ENGLISH_SYMPTOM_TEMPLATES = {
+    "Battery Issues": [
+        (("overheat", "thermal", "smoke", "burn", "fire", "hot"), "CRITICAL ALERT: Please pull over safely, power off the vehicle immediately, and keep a safe distance. Do not attempt to charge an overheating battery. Create a Critical support ticket for emergency roadside & BMS inspection."),
+        (("bms", "p0a80", "error", "code", "fault"), "Your vehicle has logged a Battery Management System (BMS) fault code. Please avoid high-speed driving or DC fast charging and create a support ticket with the error code photo for remote diagnostics."),
+        (("health", "report", "cost", "normal", "warranty", "percentage"), "Battery health (SOH) naturally stabilizes around 85–92% over the first 2–3 years. You can view your full cell-balance diagnostic report in the Service portal or book a capacity check via a support ticket."),
+        (("drain", "fast", "quick", "range", "drop", "soc"), "Rapid battery drain can be caused by high HVAC load, tire pressure, or cell imbalance. Please try a full 100% AC slow charge to recalibrate the BMS, and create a support ticket if range remains low."),
+    ],
+    "Charging Issues": [
+        (("mcb", "trip", "wallbox", "home", "breaker"), "Your home wallbox is tripping the MCB, which usually indicates an earthing/ground-fault or amperage overload. Please have an electrician inspect the dedicated 32A/16A line and create a support ticket."),
+        (("rfid", "card", "station", "public", "timeout", "stopped"), "Public DC fast charging interruptions are often caused by RFID/app session handshakes or charger-side limits. Try re-authenticating via the EV app or switching connectors, and create a ticket with the station ID if it persists."),
+        (("jam", "stuck", "unlock", "release", "gun", "latch"), "If the charging gun is locked in the port, try locking and unlocking the vehicle doors twice or using the manual emergency release cable in the trunk/bonnet. Create a ticket immediately if it remains latched."),
+    ],
+    "Payment and Billing": [
+        (("twice", "duplicate", "double", "refund", "debited", "deducted"), "Duplicate wallet debits or failed-session holds are automatically reversed within 3–5 business days. Please create a support ticket with your transaction ID so our billing team can expedite the refund."),
+        (("gst", "invoice", "tax", "bill", "statement", "email"), "You can download GST-compliant monthly charging invoices and annual expense summaries from the Billing section. Create a support ticket if your GSTIN needs to be updated on past invoices."),
+    ],
+    "Software and Application Issues": [
+        (("ota", "firmware", "freeze", "froze", "stuck", "blank", "screen"), "An interrupted OTA firmware update requires a soft infotainment reset (hold the steering/console reset buttons for 15 seconds). If the screen stays blank, create a Critical support ticket for workshop recovery."),
+        (("crash", "login", "sign-up", "android", "ios", "app"), "Please clear the EV app cache, update to the latest version from the App Store/Play Store, and sign in again. If crashes continue, create a support ticket with your phone OS and app version."),
+        (("key", "bluetooth", "pair", "remote", "ac"), "Digital key and remote AC commands require active vehicle cellular/Bluetooth sync. Re-pair your smartphone from the vehicle settings menu or create a support ticket for connected-car reset."),
+    ],
+    "Vehicle Performance": [
+        (("limp", "lost power", "stall", "30 km", "steering", "brake"), "SAFETY NOTICE: Limp mode, sudden power loss, or stiff steering indicates a drivetrain/safety protection event. Please pull over safely, restart the vehicle after 2 minutes, and create a Critical support ticket immediately."),
+        (("regen", "regenerative", "braking", "downhill"), "Regenerative braking strength is automatically reduced when the battery is above 95% SOC or too cold. If regen remains weak below 80% SOC, create a support ticket for brake/inverter calibration."),
+        (("noise", "whining", "vibrat", "sound"), "Abnormal motor whining or acceleration vibration should be inspected by an EV technician. Please create a support ticket noting the speed range where the sound occurs."),
+    ],
+    "Service and Maintenance": [
+        (("reschedule", "appointment", "checklist", "10,000", "20,000", "schedule"), "You can reschedule your periodic EV inspection or request the 10,000/20,000 km maintenance checklist by creating a support ticket with your preferred date and service center."),
+        (("warranty", "certificate", "portal", "claim"), "Extended warranty certificates typically sync within 48 hours of activation. Create a support ticket with your VIN/registration number so we can link your certificate."),
+        (("airbag", "warning", "light", "days", "update"), "We apologize for the service delay or post-service warning light. Please create a high-priority support ticket so our service escalation manager can contact the workshop immediately."),
+    ],
+}
+
+POSITIVE_TEMPLATES = {
+    "English": "Thank you for your positive feedback! We are glad to hear your EV experience is going smoothly. Let us know anytime if you need further assistance.",
+    "Hindi": "आपकी सकारात्मक प्रतिक्रिया के लिए धन्यवाद! हमें खुशी है कि आपका ईवी अनुभव अच्छा रहा। किसी भी सहायता के लिए कभी भी संपर्क करें।",
+    "Marathi": "तुमच्या सकारात्मक अभिप्रायाबद्दल धन्यवाद! तुमचा ईव्ही अनुभव चांगला असल्याचे ऐकून आनंद झाला.",
+    "Bengali": "আপনার ইতিবাচক মতামতের জন্য ধন্যবাদ! আপনার ইভি অভিজ্ঞতা ভালো হচ্ছে জেনে আমরা আনন্দিত।",
+    "Tamil": "உங்கள் நேர்மறையான கருத்துக்கு நன்றி! உங்கள் EV அனுபவம் சிறப்பாக உள்ளதை அறிந்து மகிழ்ச்சி.",
+    "Telugu": "మీ సానుకూల అభిప్రాయానికి ధన్యవాదాలు! మీ EV అనుభవం బాగుందని తెలుసుకోవడం సంతోషంగా ఉంది.",
+    "Kannada": "ನಿಮ್ಮ ಸಕಾರಾತ್ಮಕ ಪ್ರತಿಕ್ರಿಯೆಗೆ ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ EV ಅನುಭವ ಚೆನ್ನಾಗಿದೆ ಎಂದು ತಿಳಿದು ಸಂತೋಷವಾಯಿತು.",
+    "Malayalam": "നിങ്ങളുടെ നല്ല പ്രതികരണത്തിന് നന്ദി! നിങ്ങളുടെ EV അനുഭവം മികച്ചതാണെന്നറിഞ്ഞതിൽ സന്തോഷം.",
+    "Gujarati": "તમારા સકારાત્મક પ્રતિભાવ બદલ આભાર! તમારો EV અનુભવ સારો રહ્યો તે જાણીને આનંદ થયો.",
+    "Punjabi": "ਤੁਹਾਡੇ ਸਕਾਰਾਤਮਕ ਫੀਡਬੈਕ ਲਈ ਧੰਨਵਾਦ! ਸਾਨੂੰ ਖੁਸ਼ੀ ਹੈ ਕਿ ਤੁਹਾਡਾ EV ਅਨੁਭਵ ਵਧੀਆ ਰਿਹਾ।",
+    "Turkish": "Olumlu geri bildiriminiz için teşekkür ederiz! Elektrikli araç deneyiminizin sorunsuz ilerlemesine sevindik.",
+    "Persian": "از بازخورد مثبت شما سپاسگزاریم! خوشحالیم که تجربه شما با خودروی برقی رضایت‌بخش بوده است. در صورت نیاز به هرگونه کمک با ما در ارتباط باشید.",
+}
+
+CRITICAL_PREFIX = {
+    "English": "URGENT SAFETY PRIORITY: ",
+    "Hindi": "अत्यावश्यक सुरक्षा चेतावनी: ",
+    "Marathi": "तातडीची सुरक्षा सूचना: ",
+    "Bengali": "জরুরি নিরাপত্তা সতর্কতা: ",
+    "Tamil": "அவசர பாதுகாப்பு எச்சரிக்கை: ",
+    "Telugu": "అత్యవసర భద్రతా హెచ్చరిక: ",
+    "Kannada": "ತುರ್ತು ಸುರಕ್ಷತಾ ಎಚ್ಚರಿಕೆ: ",
+    "Malayalam": "അടിയന്തര സുരക്ഷാ മുന്നറിയിപ്പ്: ",
+    "Gujarati": "તાત્કાલિક સુરક્ષા ચેતવણી: ",
+    "Punjabi": "ਜ਼ਰੂਰੀ ਸੁਰੱਖਿਆ ਚੇਤਾਵਨੀ: ",
+    "Turkish": "ACİL GÜVENLİK ÖNCELİĞİ: ",
+    "Persian": "اولویت فوری ایمنی: ",
+}
+
+
 def get_response_template(
     category: str,
     language: str,
     state: str = "normal",
+    priority: str = "Medium",
+    sentiment: str = "Negative",
+    message: str = "",
 ) -> str:
-    """Return a localized response template for normal predictions or edge states."""
+    """Return a localized, context-aware response template tailored to category, priority, sentiment, and symptoms."""
     if state in FALLBACK_TEMPLATES:
         lang_map = FALLBACK_TEMPLATES[state]
         return lang_map.get(language, lang_map["English"])
 
+    if sentiment == "Positive" and state == "normal":
+        return POSITIVE_TEMPLATES.get(language, POSITIVE_TEMPLATES["English"])
+
+    # For English, match symptom-specific templates so different questions in the same category get distinct answers
+    if language == "English" and category in ENGLISH_SYMPTOM_TEMPLATES:
+        msg_lower = message.lower()
+        for keywords, response_text in ENGLISH_SYMPTOM_TEMPLATES[category]:
+            if any(kw in msg_lower for kw in keywords):
+                return response_text
+
     lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
-    return lang_templates.get(category, RESPONSE_TEMPLATES["English"].get(category, ""))
+    base_resp = lang_templates.get(category, RESPONSE_TEMPLATES["English"].get(category, ""))
+
+    if priority == "Critical" and base_resp:
+        prefix = CRITICAL_PREFIX.get(language, CRITICAL_PREFIX["English"])
+        if not base_resp.startswith(prefix):
+            return f"{prefix}{base_resp}"
+
+    return base_resp

@@ -78,6 +78,13 @@ def test_persian_battery_drain_and_arabic_normalization():
     assert res_var.predicted_category == "Battery Issues"
 
 
+def test_different_questions_same_category_get_distinct_answers():
+    r1 = engine.predict("My EV battery drains from 80% to 20% very fast.")
+    r2 = engine.predict("Battery thermal overheating warning light is red and smells like smoke.")
+    assert r1.predicted_category == r2.predicted_category == "Battery Issues"
+    assert r1.suggested_response != r2.suggested_response
+
+
 def test_edge_cases_empty_unclear_unsupported():
     empty_res = engine.predict("   ")
     assert empty_res.status == "empty"

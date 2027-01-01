@@ -1,0 +1,181 @@
+﻿ticket_id,ticket_text,category,subcategory,priority,sentiment,language,data_source,is_real_customer_complaint
+EVQ-00001,My battery percentage drops much faster than it used to.,Battery and Range,Battery drain,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00002,The estimated range falls sharply after I start driving.,Battery and Range,Reduced range,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00003,My EV loses around 15 percent charge while parked overnight.,Battery and Range,Standby drain,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00004,The battery health shown in the app has suddenly decreased.,Battery and Range,Battery health,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00005,I received a high battery temperature warning on the dashboard.,Battery and Range,Battery temperature,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00006,The battery will not charge beyond 80 percent.,Battery and Range,Charge limit,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00007,My vehicle range is much lower in cold weather. Is this normal?,Battery and Range,Range question,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00008,The battery percentage jumps from 30 percent to 10 percent.,Battery and Range,Incorrect battery reading,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00009,I need information about checking my EV battery health.,Battery and Range,Battery health enquiry,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00010,The battery warning light stays on after restarting the vehicle.,Battery and Range,Battery warning,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00011,My EV range has reduced after the latest software update.,Battery and Range,Reduced range,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00012,The vehicle battery is not holding charge for long.,Battery and Range,Battery capacity,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00013,Can you explain how to improve my EV driving range?,Battery and Range,Range guidance,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00014,The battery temperature warning appeared during charging.,Battery and Range,Battery temperature,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00015,My EV suddenly shut down and the battery display went blank.,Battery and Range,Vehicle power loss,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00016,My EV does not start charging when I plug in the connector.,Charging Problems,Charging not starting,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00017,The CCS2 fast charger disconnects every few minutes.,Charging Problems,Charger disconnecting,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00018,"The charging station says charging is complete, but my battery level has not changed.",Charging Problems,Charging incomplete,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00019,AC home charging is taking much longer than usual.,Charging Problems,Slow charging,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00020,The charging connector is stuck and I cannot remove it.,Charging Problems,Connector stuck,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00021,I can hear a clicking sound from the charger but charging does not begin.,Charging Problems,Charging not starting,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00022,My portable charger is showing a red error light.,Charging Problems,Charger error,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00023,The charging session stops automatically after five minutes.,Charging Problems,Charging interrupted,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00024,Can I use a public CCS2 charger with my vehicle?,Charging Problems,Charger compatibility,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00025,The charging port cover will not open.,Charging Problems,Charging port,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00026,There is a burning smell near the charging connector.,Charging Problems,Possible electrical hazard,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00027,The charger cable becomes unusually hot during charging.,Charging Problems,Possible overheating,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00028,My home charger is not communicating with the vehicle.,Charging Problems,Charger communication,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00029,The charging station is showing an unavailable status in the app.,Charging Problems,Station availability,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00030,I need help finding a compatible charging station.,Charging Problems,Finding charger,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00031,Money was deducted from my wallet but the charging session did not start.,Payment and Billing,Payment deducted,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00032,I was charged twice for the same charging session.,Payment and Billing,Duplicate charge,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00033,My refund for a failed charging session has not arrived.,Payment and Billing,Refund delay,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00034,The invoice amount is different from the amount shown before charging.,Payment and Billing,Incorrect invoice,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00035,My payment failed but the bank shows a successful transaction.,Payment and Billing,Payment status mismatch,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00036,I cannot add money to my EV charging wallet.,Payment and Billing,Wallet top-up,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00037,Please send me the invoice for my last charging session.,Payment and Billing,Invoice request,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00038,My subscription payment was taken but my plan is still inactive.,Payment and Billing,Subscription payment,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00039,I do not understand the extra fee on my charging bill.,Payment and Billing,Additional fee enquiry,Medium,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00040,The promo code is not being applied at checkout.,Payment and Billing,Promo code,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00041,My saved payment method has disappeared from the app.,Payment and Billing,Payment method,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00042,I want to update the billing details on my account.,Payment and Billing,Billing details,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00043,The app shows an unpaid bill even though I already paid.,Payment and Billing,Payment not reflected,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00044,How can I download my monthly charging statement?,Payment and Billing,Statement request,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00045,I was charged after cancelling my charging reservation.,Payment and Billing,Cancellation charge,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00046,The EV mobile app closes immediately after I log in.,Mobile App and Software,App crash,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00047,I cannot pair the mobile app with my vehicle.,Mobile App and Software,Vehicle pairing,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00048,The vehicle software update is stuck at 40 percent.,Mobile App and Software,Update stuck,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00049,I am unable to reset my app password.,Mobile App and Software,Password reset,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00050,The app is not showing the current battery percentage.,Mobile App and Software,Incorrect app data,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00051,Remote climate control is not responding in the app.,Mobile App and Software,Remote feature,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00052,I am not receiving notifications from the EV app.,Mobile App and Software,Notifications,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00053,The app keeps asking me to sign in again.,Mobile App and Software,Login session,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00054,The vehicle location on the app is incorrect.,Mobile App and Software,Vehicle location,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00055,"After updating the app, the charging history disappeared.",Mobile App and Software,Missing history,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00056,The app displays a server error when I open the charging map.,Mobile App and Software,App server error,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00057,How do I add another driver to my vehicle account?,Mobile App and Software,Account management,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00058,My digital key is not working with my phone.,Mobile App and Software,Digital key,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00059,The infotainment screen freezes while using navigation.,Mobile App and Software,Infotainment software,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00060,I need help installing the latest vehicle software update.,Mobile App and Software,Software update guidance,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00061,My EV suddenly lost power while I was driving.,Vehicle Performance and Driving,Power loss,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00062,The motor makes an unusual grinding noise.,Vehicle Performance and Driving,Motor noise,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00063,The vehicle vibrates when accelerating.,Vehicle Performance and Driving,Vibration,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00064,Regenerative braking is not working properly.,Vehicle Performance and Driving,Regenerative braking,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00065,The accelerator response feels delayed.,Vehicle Performance and Driving,Acceleration,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00066,My vehicle is pulling to one side while driving.,Vehicle Performance and Driving,Steering alignment,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00067,The dashboard displays a drivetrain malfunction warning.,Vehicle Performance and Driving,Drivetrain warning,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00068,I hear a loud noise when applying the brakes.,Vehicle Performance and Driving,Brake noise,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00069,The vehicle does not switch into drive mode.,Vehicle Performance and Driving,Drive mode,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00070,The steering wheel feels unusually stiff.,Vehicle Performance and Driving,Steering,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00071,My EV is jerking at low speeds.,Vehicle Performance and Driving,Jerking,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00072,The tyre pressure warning keeps appearing.,Vehicle Performance and Driving,Tyre pressure,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00073,Can you explain the different driving modes?,Vehicle Performance and Driving,Driving mode enquiry,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00074,The parking sensors are not detecting nearby objects.,Vehicle Performance and Driving,Parking sensors,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00075,The vehicle shows a warning message and limits its speed.,Vehicle Performance and Driving,Limp mode,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00076,I want to book my first scheduled EV service.,Service and Maintenance,Service booking,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00077,Please reschedule my service appointment to next week.,Service and Maintenance,Reschedule service,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00078,The service centre has not resolved the issue I reported.,Service and Maintenance,Unresolved repair,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00079,I need to know the status of my vehicle service.,Service and Maintenance,Service status,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00080,How often should my EV be serviced?,Service and Maintenance,Maintenance guidance,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00081,The service centre has delayed returning my vehicle.,Service and Maintenance,Service delay,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00082,I was charged for a repair that should be under warranty.,Service and Maintenance,Warranty billing,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00083,I want to find the nearest authorised service centre.,Service and Maintenance,Find service centre,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00084,My service appointment was cancelled without informing me.,Service and Maintenance,Appointment cancellation,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00085,The same warning light appeared again after servicing.,Service and Maintenance,Repeat issue,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00086,I need a copy of my vehicle service history.,Service and Maintenance,Service records,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00087,Can I get roadside assistance for my disabled EV?,Service and Maintenance,Roadside assistance,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00088,The technician has not contacted me about my repair.,Service and Maintenance,Technician follow-up,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00089,I want to raise a complaint about the service experience.,Service and Maintenance,Service complaint,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00090,Please confirm the date and time of my service booking.,Service and Maintenance,Booking confirmation,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00091,The vehicle is not connecting to the mobile network.,Vehicle Connectivity and Navigation,Network connectivity,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00092,GPS navigation is showing the wrong location.,Vehicle Connectivity and Navigation,GPS issue,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00093,Bluetooth will not connect to my phone.,Vehicle Connectivity and Navigation,Bluetooth,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00094,The vehicle Wi-Fi hotspot is not working.,Vehicle Connectivity and Navigation,Wi-Fi,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00095,Live traffic information is not updating.,Vehicle Connectivity and Navigation,Traffic data,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00096,The navigation system cannot find charging stations.,Vehicle Connectivity and Navigation,Charger navigation,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00097,My phone disconnects from the car Bluetooth repeatedly.,Vehicle Connectivity and Navigation,Bluetooth disconnect,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00098,The connected services subscription is not activating.,Vehicle Connectivity and Navigation,Connected services,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00099,The vehicle is offline in the companion app.,Vehicle Connectivity and Navigation,Vehicle offline,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00100,How do I connect my phone to the infotainment system?,Vehicle Connectivity and Navigation,Connectivity guidance,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00101,Voice commands are not being recognised by the vehicle.,Vehicle Connectivity and Navigation,Voice assistant,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00102,The map screen is blank after starting the vehicle.,Vehicle Connectivity and Navigation,Navigation display,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00103,I cannot share my live vehicle location.,Vehicle Connectivity and Navigation,Location sharing,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00104,The vehicle loses mobile signal in areas where coverage is available.,Vehicle Connectivity and Navigation,Network signal,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00105,The clock and time zone in the infotainment system are incorrect.,Vehicle Connectivity and Navigation,System settings,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00106,Is my battery replacement covered under warranty?,Warranty and Insurance,Warranty coverage,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00107,My warranty claim was rejected and I need an explanation.,Warranty and Insurance,Warranty rejection,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00108,How can I check the remaining warranty on my EV?,Warranty and Insurance,Warranty status,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00109,I need to renew my vehicle insurance.,Warranty and Insurance,Insurance renewal,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00110,The insurance details in my app are incorrect.,Warranty and Insurance,Insurance details,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00111,How do I submit documents for an insurance claim?,Warranty and Insurance,Insurance claim process,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00112,My vehicle has been damaged and I need assistance with a claim.,Warranty and Insurance,Damage claim,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00113,I want to know whether the home charger is covered by warranty.,Warranty and Insurance,Charger warranty,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00114,The service centre says my repair is not covered by warranty.,Warranty and Insurance,Repair coverage,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00115,Please provide my warranty certificate.,Warranty and Insurance,Warranty document,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00116,My insurance policy renewal payment failed.,Warranty and Insurance,Insurance payment,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00117,I need to update my address on the insurance policy.,Warranty and Insurance,Policy update,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00118,The insurer has not responded to my claim.,Warranty and Insurance,Claim delay,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00119,Can you explain the battery warranty conditions?,Warranty and Insurance,Warranty information,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00120,I need help transferring the warranty to a new owner.,Warranty and Insurance,Warranty transfer,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00121,I want to purchase a home charger for my EV.,Accessories and Home Charger,Home charger purchase,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00122,The home charger installation appointment has been delayed.,Accessories and Home Charger,Installation delay,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00123,My home charger trips the circuit breaker.,Accessories and Home Charger,Electrical trip,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00124,The charger display is blank.,Accessories and Home Charger,Charger display,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00125,I need a replacement charging cable.,Accessories and Home Charger,Cable replacement,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00126,The wall-mounted charger is making a buzzing sound.,Accessories and Home Charger,Charger noise,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00127,Can I install a home charger in my apartment parking space?,Accessories and Home Charger,Installation enquiry,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00128,The charger is not connecting to my home Wi-Fi.,Accessories and Home Charger,Charger connectivity,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00129,I need a technician to inspect my home charger.,Accessories and Home Charger,Charger inspection,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00130,The charging cable insulation looks damaged.,Accessories and Home Charger,Cable damage,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00131,How can I check my home charger's energy usage?,Accessories and Home Charger,Energy usage,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00132,My charger installation was completed but the app does not show it.,Accessories and Home Charger,Installation activation,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00133,I want to know the price of an additional charging cable.,Accessories and Home Charger,Accessory pricing,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00134,The portable charger is missing from my vehicle delivery.,Accessories and Home Charger,Missing accessory,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00135,Please arrange a service visit for my faulty wall charger.,Accessories and Home Charger,Charger service,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00136,I cannot create an account using my mobile number.,Account and Customer Support,Account registration,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00137,I have forgotten the email address linked to my account.,Account and Customer Support,Account recovery,Medium,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00138,Please update the phone number on my customer profile.,Account and Customer Support,Profile update,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00139,I want to delete my customer account.,Account and Customer Support,Account deletion,Medium,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00140,I have not received the OTP to verify my account.,Account and Customer Support,OTP issue,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00141,How can I change the language in the EV app?,Account and Customer Support,Language settings,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00142,I need to speak with a customer support representative.,Account and Customer Support,Human support request,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00143,My support ticket has not received an update.,Account and Customer Support,Ticket follow-up,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00144,I cannot access my previous support conversations.,Account and Customer Support,Conversation history,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00145,I want to update my registered vehicle details.,Account and Customer Support,Vehicle profile,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00146,I accidentally created two customer accounts.,Account and Customer Support,Duplicate account,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00147,Please tell me how to track my support ticket.,Account and Customer Support,Ticket tracking,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00148,I am not receiving email updates about my complaint.,Account and Customer Support,Email notifications,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00149,I want to submit feedback about the EV support service.,Account and Customer Support,Feedback,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00150,My account was locked after several login attempts.,Account and Customer Support,Account locked,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00151,My new EV delivery date has been postponed.,Delivery and Vehicle Documentation,Delivery delay,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00152,I have not received my vehicle registration certificate.,Delivery and Vehicle Documentation,Registration document,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00153,The invoice provided at delivery has incorrect details.,Delivery and Vehicle Documentation,Delivery invoice,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00154,Some accessories are missing from my vehicle delivery.,Delivery and Vehicle Documentation,Missing accessories,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00155,I need an update on my vehicle delivery status.,Delivery and Vehicle Documentation,Delivery status,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00156,The vehicle delivered to me has visible scratches.,Delivery and Vehicle Documentation,Vehicle damage,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00157,Please correct the spelling of my name on the purchase invoice.,Delivery and Vehicle Documentation,Document correction,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00158,I need a copy of my vehicle insurance documents.,Delivery and Vehicle Documentation,Insurance documents,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00159,The number plate has not been delivered yet.,Delivery and Vehicle Documentation,Number plate,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00160,I received the wrong charging cable with my vehicle.,Delivery and Vehicle Documentation,Incorrect accessory,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00161,How can I download my vehicle purchase invoice?,Delivery and Vehicle Documentation,Invoice download,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00162,My registration application is still pending.,Delivery and Vehicle Documentation,Registration status,Medium,Negative,English,synthetic_realistic_scenario,False
+EVQ-00163,I want to change the delivery address.,Delivery and Vehicle Documentation,Delivery address,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00164,The vehicle handover instructions were not explained properly.,Delivery and Vehicle Documentation,Handover support,Low,Negative,English,synthetic_realistic_scenario,False
+EVQ-00165,I need help with ownership transfer documents.,Delivery and Vehicle Documentation,Ownership transfer,Low,Neutral,English,synthetic_realistic_scenario,False
+EVQ-00166,Smoke is coming from my EV battery area.,Safety and Emergency,Smoke,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00167,I can see sparks near the charging connector.,Safety and Emergency,Electrical sparks,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00168,The vehicle is showing a critical brake system warning.,Safety and Emergency,Brake warning,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00169,My EV has stopped in the middle of the road and will not restart.,Safety and Emergency,Vehicle breakdown,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00170,There is a strong burning smell inside the vehicle.,Safety and Emergency,Burning smell,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00171,The battery area appears damaged after a collision.,Safety and Emergency,Battery damage,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00172,The vehicle doors are not unlocking after an electrical failure.,Safety and Emergency,Door lock failure,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00173,The steering system warning appeared while driving.,Safety and Emergency,Steering warning,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00174,The charging cable is sparking when connected.,Safety and Emergency,Charging hazard,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00175,My EV is overheating and showing a stop vehicle warning.,Safety and Emergency,Overheating,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00176,The brakes feel unresponsive while driving.,Safety and Emergency,Brake failure,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00177,I was involved in an accident and need roadside assistance.,Safety and Emergency,Accident assistance,Critical,Negative,English,synthetic_realistic_scenario,False
+EVQ-00178,The tyre has burst and I am stranded.,Safety and Emergency,Tyre emergency,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00179,The vehicle is leaking an unknown fluid after an impact.,Safety and Emergency,Fluid leak,High,Negative,English,synthetic_realistic_scenario,False
+EVQ-00180,I need emergency assistance because my EV has become immobile.,Safety and Emergency,Emergency assistance,Critical,Negative,English,synthetic_realistic_scenario,False
