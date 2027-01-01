@@ -43,6 +43,19 @@ def create_ticket(
         language = language or pred.detected_language
         confidence = confidence if confidence is not None else pred.overall_confidence
 
+    if payload.conversation_id and payload.conversation_id > 0:
+        existing = (
+            db.query(SupportTicket)
+            .filter(
+                SupportTicket.conversation_id == payload.conversation_id,
+                SupportTicket.user_id == current_user.id,
+                SupportTicket.status == "Open",
+            )
+            .first()
+        )
+        if existing:
+            return TicketOut.model_validate(existing)
+
     cat_row = db.query(TicketCategory).filter(TicketCategory.name == category).first()
     ticket_code = f"EV-{uuid.uuid4().hex[:8].upper()}"
 

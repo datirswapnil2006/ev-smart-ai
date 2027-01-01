@@ -466,6 +466,59 @@ CRITICAL_PREFIX = {
 }
 
 
+INTENT_TEMPLATES = {
+    "decline_ticket": {
+        "English": "Understood — I will not create a support ticket right now. Let me know if you need any further troubleshooting help.",
+        "Hindi": "ठीक है — मैं अभी सपोर्ट टिकट नहीं बना रहा हूँ। यदि आपको आगे कोई सहायता चाहिए तो बताएं।",
+        "Marathi": "ठीक आहे — मी सध्या सपोर्ट तिकीट तयार करत नाही. तुम्हाला आणखी मदत हवी असल्यास सांगा.",
+        "Bengali": "ঠিক আছে — আমি এখন কোনো সাপোর্ট টিকিট তৈরি করছি না। আরও সাহায্যের প্রয়োজন হলে জানাবেন।",
+        "Tamil": "சரி — இப்போது சப்போர்ட் டிக்கெட் உருவாக்கவில்லை. மேலும் உதவி தேவைப்பட்டால் தெரிவிக்கவும்.",
+        "Telugu": "సరే — నేను ఇప్పుడు సపోర్ట్ టికెట్ క్రియేట్ చేయడం లేదు. మీకు మరింత సహాయం కావాలంటే చెప్పండి.",
+        "Kannada": "ಸರಿ — ನಾನು ಈಗ ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸುವುದಿಲ್ಲ. ನಿಮಗೆ ಹೆಚ್ಚಿನ ಸಹಾಯ ಬೇಕಾದರೆ ತಿಳಿಸಿ.",
+        "Malayalam": "ശരി — ഞാൻ ഇപ്പോൾ സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുന്നില്ല. കൂടുതൽ സഹായം ആവശ്യമുണ്ടെങ്കിൽ അറിയിക്കുക.",
+        "Gujarati": "સમજાયું — હું અત્યારે સપોર્ટ ટિકિટ બનાવી રહ્યો નથી. વધુ મદદની જરૂર હોય તો જણાવશો.",
+        "Punjabi": "ਠੀਕ ਹੈ — ਮੈਂ ਹੁਣ ਸਪੋਰਟ ਟਿਕਟ ਨਹੀਂ ਬਣਾ ਰਿਹਾ। ਜੇਕਰ ਤੁਹਾਨੂੰ ਹੋਰ ਮਦਦ ਚਾਹੀਦੀ ਹੈ ਤਾਂ ਦੱਸੋ।",
+        "Turkish": "Anlaşıldı — şu an destek talebi oluşturmuyorum. Başka bir konuda yardıma ihtiyacınız olursa yazabilirsiniz.",
+        "Persian": "متوجه شدم — در حال حاضر تیکت پشتیبانی ثبت نمی‌کنم. اگر به راهنمایی بیشتری نیاز دارید، در خدمت هستم.",
+    },
+    "ticket_status_enquiry": {
+        "English": "You can check the live status and resolution notes of your tickets anytime in the Support Tickets section using your ticket code (e.g., EV-XXXXXXXX).",
+        "Hindi": "आप अपने टिकट कोड (जैसे EV-XXXXXXXX) के साथ सपोर्ट टिकट अनुभाग में कभी भी अपने टिकट की लाइव स्थिति देख सकते हैं।",
+        "Persian": "شما می‌توانید هر زمان در بخش تیکت‌های پشتیبانی با استفاده از کد تیکت خود (مانند EV-XXXXXXXX) وضعیت لحظه‌ای تیکت را مشاهده کنید.",
+        "Turkish": "Destek Talepleri bölümünden bilet kodunuzu (ör. EV-XXXXXXXX) kullanarak talebinizin güncel durumunu her zaman takip edebilirsiniz.",
+    },
+    "ticket_offer_suffix": {
+        "English": " Would you like me to create a support ticket for this issue?",
+        "Hindi": " क्या आप चाहते हैं कि मैं इस समस्या के लिए सपोर्ट टिकट बनाऊं?",
+        "Marathi": " मी या समस्येसाठी सपोर्ट तिकीट तयार करू का?",
+        "Bengali": " আমি কি এই সমস্যার জন্য একটি সাপোর্ট টিকিট তৈরি করব?",
+        "Tamil": " இந்தப் பிரச்சனைக்கு நான் சப்போர்ட் டிக்கெட் உருவாக்கட்டுமா?",
+        "Telugu": " ఈ సమస్య కోసం నేను సపోర్ట్ టికెట్ క్రియేట్ చేయాలా?",
+        "Kannada": " ಈ ಸಮಸ್ಯೆಗಾಗಿ ನಾನು ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಲೇ?",
+        "Malayalam": " ഈ പ്രശ്നത്തിനായി ഞാൻ ഒരു സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കട്ടെ?",
+        "Gujarati": " શું હું આ સમસ્યા માટે સપોર્ટ ટિકિટ બનાવું?",
+        "Punjabi": " ਕੀ ਮੈਂ ਇਸ ਸਮੱਸਿਆ ਲਈ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਵਾਂ?",
+        "Turkish": " Bu sorun için sizin adınıza bir destek talebi oluşturmamı ister misiniz?",
+        "Persian": " آیا مایل هستید برای این مشکل یک تیکت پشتیبانی ثبت کنم؟",
+    },
+    "emergency": {
+        "English": (
+            "EMERGENCY SAFETY NOTICE: Please pull over safely, turn off the vehicle immediately, "
+            "and move to a safe distance if you notice smoke, sparks, burning odor, or brake failure. "
+            "Do not attempt to charge or open high-voltage components."
+        ),
+        "Persian": (
+            "هشدار فوری ایمنی: در صورت مشاهده دود، جرقه، بوی سوختگی یا خرابی ترمز، لطفاً بلافاصله خودرو را در مکانی امن متوقف و خاموش کنید "
+            "و از خودرو فاصله بگیرید. به هیچ وجه خودرو را شارژ نکنید."
+        ),
+        "Hindi": (
+            "अत्यावश्यक सुरक्षा चेतावनी: यदि आपको धुआं, चिंगारी, जलने की गंध या ब्रेक फेल होने का संकेत मिले, "
+            "तो कृपया तुरंत गाड़ी सुरक्षित स्थान पर रोकें, बंद करें और दूर हट जाएं। वाहन को चार्ज न करें।"
+        ),
+    },
+}
+
+
 def get_response_template(
     category: str,
     language: str,
@@ -473,28 +526,48 @@ def get_response_template(
     priority: str = "Medium",
     sentiment: str = "Negative",
     message: str = "",
+    ticket_intent: str = "troubleshooting",
+    requires_confirmation: bool = False,
 ) -> str:
-    """Return a localized, context-aware response template tailored to category, priority, sentiment, and symptoms."""
+    """Return a localized, context-aware response tailored to intent, category, priority, sentiment, and symptoms."""
     if state in FALLBACK_TEMPLATES:
         lang_map = FALLBACK_TEMPLATES[state]
         return lang_map.get(language, lang_map["English"])
 
-    if sentiment == "Positive" and state == "normal":
+    if ticket_intent == "decline_ticket":
+        return INTENT_TEMPLATES["decline_ticket"].get(language, INTENT_TEMPLATES["decline_ticket"]["English"])
+
+    if ticket_intent == "ticket_status_enquiry":
+        return INTENT_TEMPLATES["ticket_status_enquiry"].get(language, INTENT_TEMPLATES["ticket_status_enquiry"]["English"])
+
+    if ticket_intent == "emergency":
+        base_em = INTENT_TEMPLATES["emergency"].get(language, INTENT_TEMPLATES["emergency"]["English"])
+        if requires_confirmation:
+            suffix = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"])
+            return f"{base_em}{suffix}"
+        return base_em
+
+    if sentiment == "Positive" and state == "normal" and not requires_confirmation:
         return POSITIVE_TEMPLATES.get(language, POSITIVE_TEMPLATES["English"])
 
-    # For English, match symptom-specific templates so different questions in the same category get distinct answers
+    base_resp = ""
     if language == "English" and category in ENGLISH_SYMPTOM_TEMPLATES:
         msg_lower = message.lower()
         for keywords, response_text in ENGLISH_SYMPTOM_TEMPLATES[category]:
             if any(kw in msg_lower for kw in keywords):
-                return response_text
+                base_resp = response_text
+                break
 
-    lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
-    base_resp = lang_templates.get(category, RESPONSE_TEMPLATES["English"].get(category, ""))
+    if not base_resp:
+        lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
+        base_resp = lang_templates.get(category, RESPONSE_TEMPLATES["English"].get(category, ""))
 
-    if priority == "Critical" and base_resp:
-        prefix = CRITICAL_PREFIX.get(language, CRITICAL_PREFIX["English"])
-        if not base_resp.startswith(prefix):
-            return f"{prefix}{base_resp}"
+    if ticket_intent in {"ticket_creation_request", "human_support_request"}:
+        offer = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"]).strip()
+        return offer
+
+    if requires_confirmation and base_resp:
+        suffix = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"])
+        return f"{base_resp}{suffix}"
 
     return base_resp

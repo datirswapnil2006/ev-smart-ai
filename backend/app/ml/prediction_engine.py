@@ -15,6 +15,7 @@ from typing import Any, Dict, Optional
 import joblib
 import numpy as np
 
+from app.ml.intent_engine import detect_ticket_intent, evaluate_ticket_recommendation
 from app.ml.language_config import SUPPORTED_LANGUAGES, detect_language
 from app.ml.preprocessing import clean_text, tokenize_text
 from app.ml.response_templates import get_response_template
@@ -52,6 +53,9 @@ class PredictionResult:
     needs_clarification: bool
     is_supported_language: bool
     status: str  # "ok", "empty", "unclear", "low_confidence", "unsupported_language"
+    ticket_recommendation: bool = False
+    ticket_intent: str = "troubleshooting"
+    requires_confirmation: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -93,6 +97,7 @@ class EVPredictionEngine:
         self,
         message: str,
         preferred_language: Optional[str] = None,
+        previously_declined: bool = False,
     ) -> PredictionResult:
         """Run end-to-end language detection, NLP cleaning, ML inference, and template lookup."""
         if not self._loaded:
@@ -145,6 +150,39 @@ class EVPredictionEngine:
             )
 
         response_lang = resp_lang_pref or detected_lang
+
+        # 2.5 Intent detection (independent of ML priority)
+        raw_intent = detect_ticket_intent(stripped)
+        decision = evaluate_ticket_recommendation(raw_intent, previously_declined=previously_declined)
+
+        # Handle conversational control intents (decline / explicit ticket / status enquiry) cleanly
+        if raw_intent in {"decline_ticket", "ticket_creation_request", "human_support_request", "ticket_status_enquiry", "confirm_ticket"}:
+            return PredictionResult(
+                original_message=raw_msg,
+                cleaned_message=clean_text(stripped, language=detected_lang),
+                predicted_category="General Inquiry",
+                predicted_priority="Low",
+                predicted_sentiment="Neutral",
+                detected_language=detected_lang,
+                response_language=response_lang,
+                category_confidence=1.0,
+                priority_confidence=1.0,
+                sentiment_confidence=1.0,
+                overall_confidence=1.0,
+                suggested_response=get_response_template(
+                    "General Inquiry",
+                    response_lang,
+                    state="normal",
+                    ticket_intent=decision.ticket_intent,
+                    requires_confirmation=decision.requires_confirmation,
+                ),
+                needs_clarification=False,
+                is_supported_language=True,
+                status="ok",
+                ticket_recommendation=decision.ticket_recommendation,
+                ticket_intent=decision.ticket_intent,
+                requires_confirmation=decision.requires_confirmation,
+            )
 
         # 3. Clean & check for unclear/too-short/numbers-only/symbols-only input
         cleaned = clean_text(stripped, language=detected_lang)
@@ -238,8 +276,13 @@ class EVPredictionEngine:
                 priority=pri_label,
                 sentiment=sen_label,
                 message=stripped,
+                ticket_intent=decision.ticket_intent,
+                requires_confirmation=decision.requires_confirmation,
             ),
             needs_clarification=False,
             is_supported_language=True,
             status="ok",
+            ticket_recommendation=decision.ticket_recommendation,
+            ticket_intent=decision.ticket_intent,
+            requires_confirmation=decision.requires_confirmation,
         )

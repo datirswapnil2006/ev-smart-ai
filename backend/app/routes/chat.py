@@ -7,7 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Conversation, Message, ModelPrediction, User
+from app.ml.intent_engine import detect_ticket_intent
+from app.models import Conversation, Message, ModelPrediction, SupportTicket, User
 from app.schemas.schemas import ChatRequest, ChatResponse, ConversationOut, MessageOut
 from app.services.ml_service import get_prediction_engine
 from app.utils.security import get_current_user, get_optional_user
@@ -49,15 +50,16 @@ def chat_with_ai(
     current_user: Optional[User] = Depends(get_optional_user),
 ) -> ChatResponse:
     engine = get_prediction_engine()
-    pred = engine.predict(payload.message, preferred_language=payload.preferred_language)
 
     # Guest users receive temporary in-session ML responses without DB persistence
     if current_user is None:
+        pred = engine.predict(payload.message, preferred_language=payload.preferred_language)
         return ChatResponse(
             conversation_id=0,
             message_id=0,
             original_message=pred.original_message,
             ai_response=pred.suggested_response,
+            response=pred.suggested_response,
             predicted_category=pred.predicted_category,
             predicted_priority=pred.predicted_priority,
             sentiment=pred.predicted_sentiment,
@@ -72,9 +74,13 @@ def chat_with_ai(
             needs_clarification=pred.needs_clarification,
             is_supported_language=pred.is_supported_language,
             status=pred.status,
+            ticket_recommendation=pred.ticket_recommendation,
+            ticket_intent=pred.ticket_intent,
+            requires_confirmation=pred.requires_confirmation,
         )
 
     conv: Optional[Conversation] = None
+    previously_declined = False
     if payload.conversation_id is not None and payload.conversation_id > 0:
         conv = db.query(Conversation).filter(Conversation.id == payload.conversation_id).first()
         if conv is None:
@@ -87,6 +93,17 @@ def chat_with_ai(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Not authorized to access this conversation",
             )
+        previously_declined = any(
+            detect_ticket_intent(m.original_text) == "decline_ticket"
+            for m in conv.messages
+            if m.sender == "customer"
+        )
+
+    pred = engine.predict(
+        payload.message,
+        preferred_language=payload.preferred_language,
+        previously_declined=previously_declined,
+    )
 
     if conv is None:
         title_snippet = (
@@ -125,10 +142,48 @@ def chat_with_ai(
     )
     db.add(prediction_row)
 
+    ai_text = pred.suggested_response
+    created_ticket_code: Optional[str] = None
+
+    if pred.ticket_intent == "confirm_ticket" and conv is not None:
+        existing_ticket = (
+            db.query(SupportTicket)
+            .filter(
+                SupportTicket.conversation_id == conv.id,
+                SupportTicket.user_id == current_user.id,
+                SupportTicket.status == "Open",
+            )
+            .first()
+        )
+        if existing_ticket:
+            created_ticket_code = existing_ticket.ticket_code
+            ai_text = f"Your support ticket {created_ticket_code} is already registered for this conversation."
+        else:
+            import uuid
+            cust_msgs = [m for m in conv.messages if m.sender == "customer" and m.id != customer_msg.id]
+            issue_msg = cust_msgs[-1] if cust_msgs else customer_msg
+            issue_pred = issue_msg.prediction
+            created_ticket_code = f"EV-{uuid.uuid4().hex[:8].upper()}"
+            new_ticket = SupportTicket(
+                ticket_code=created_ticket_code,
+                user_id=current_user.id,
+                conversation_id=conv.id,
+                subject=issue_msg.original_text[:120],
+                description=issue_msg.original_text,
+                category=issue_pred.predicted_category if issue_pred else pred.predicted_category,
+                priority=issue_pred.predicted_priority if issue_pred else pred.predicted_priority,
+                sentiment=issue_pred.predicted_sentiment if issue_pred else pred.predicted_sentiment,
+                language=issue_msg.language,
+                status="Open",
+                confidence=issue_pred.overall_confidence if issue_pred else pred.overall_confidence,
+            )
+            db.add(new_ticket)
+            ai_text = f"Support ticket {created_ticket_code} has been created! You can track it in Support Tickets."
+
     ai_msg = Message(
         conversation_id=conv.id,
         sender="ai",
-        original_text=pred.suggested_response,
+        original_text=ai_text,
         language=pred.response_language,
     )
     db.add(ai_msg)
@@ -139,7 +194,8 @@ def chat_with_ai(
         conversation_id=conv.id,
         message_id=customer_msg.id,
         original_message=pred.original_message,
-        ai_response=pred.suggested_response,
+        ai_response=ai_text,
+        response=ai_text,
         predicted_category=pred.predicted_category,
         predicted_priority=pred.predicted_priority,
         sentiment=pred.predicted_sentiment,
@@ -154,6 +210,10 @@ def chat_with_ai(
         needs_clarification=pred.needs_clarification,
         is_supported_language=pred.is_supported_language,
         status=pred.status,
+        ticket_recommendation=pred.ticket_recommendation,
+        ticket_intent=pred.ticket_intent,
+        requires_confirmation=pred.requires_confirmation,
+        created_ticket_code=created_ticket_code,
     )
 
 

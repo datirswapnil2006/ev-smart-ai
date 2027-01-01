@@ -70,6 +70,7 @@ class ChatResponse(BaseModel):
     message_id: int
     original_message: str
     ai_response: str
+    response: str
     predicted_category: str
     predicted_priority: str
     sentiment: str
@@ -79,6 +80,10 @@ class ChatResponse(BaseModel):
     needs_clarification: bool
     is_supported_language: bool
     status: str
+    ticket_recommendation: bool = False
+    ticket_intent: str = "troubleshooting"
+    requires_confirmation: bool = False
+    created_ticket_code: Optional[str] = None
 
 
 class MessageOut(BaseModel):

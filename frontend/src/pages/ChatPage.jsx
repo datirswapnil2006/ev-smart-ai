@@ -183,7 +183,7 @@ export default function ChatPage() {
             </button>
           )}
 
-          {lastPrediction && (
+          {lastPrediction?.ticket_recommendation && (
             <button
               type="button"
               onClick={handleCreateTicket}
@@ -204,6 +204,31 @@ export default function ChatPage() {
         onSelectSuggestion={(prompt) => handleSend(prompt)}
         onRegenerateLast={handleRegenerateLast}
       />
+
+      {lastPrediction?.requires_confirmation && !sending && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-blue-100 bg-blue-50/70 px-5 py-2.5 text-xs">
+          <span className="font-medium text-blue-900">
+            Would you like to create a support ticket for this issue?
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCreateTicket}
+              disabled={creatingTicket}
+              className="rounded-lg bg-blue-600 px-3 py-1 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            >
+              {creatingTicket ? t.chat.creating : "Confirm & Create Ticket"}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSend("No, not now")}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1 font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              Not now
+            </button>
+          </div>
+        </div>
+      )}
 
       <MessageComposer
         value={input}
