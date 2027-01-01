@@ -1,0 +1,268 @@
+{
+  "trained_at_utc": "2027-01-01T03:30:12.637451+00:00",
+  "dataset_rows": 7282,
+  "split_sizes": {
+    "train": 5096,
+    "val": 1093,
+    "test": 1093
+  },
+  "num_features": 40000,
+  "targets": {
+    "category": {
+      "best_model": "Random Forest",
+      "classes": [
+        "Battery Issues",
+        "Charging Issues",
+        "Payment and Billing",
+        "Service and Maintenance",
+        "Software and Application Issues",
+        "Vehicle Performance"
+      ],
+      "validation_comparison": {
+        "Logistic Regression": {
+          "accuracy": 0.7109,
+          "precision_weighted": 0.7151,
+          "recall_weighted": 0.7109,
+          "f1_weighted": 0.7102,
+          "f1_macro": 0.7129
+        },
+        "Multinomial Naive Bayes": {
+          "accuracy": 0.5416,
+          "precision_weighted": 0.5524,
+          "recall_weighted": 0.5416,
+          "f1_weighted": 0.5384,
+          "f1_macro": 0.542
+        },
+        "Support Vector Machine": {
+          "accuracy": 0.7219,
+          "precision_weighted": 0.7242,
+          "recall_weighted": 0.7219,
+          "f1_weighted": 0.7209,
+          "f1_macro": 0.7233
+        },
+        "Random Forest": {
+          "accuracy": 0.7859,
+          "precision_weighted": 0.7988,
+          "recall_weighted": 0.7859,
+          "f1_weighted": 0.7865,
+          "f1_macro": 0.7875
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.785,
+        "precision_weighted": 0.8046,
+        "recall_weighted": 0.785,
+        "f1_weighted": 0.7869,
+        "f1_macro": 0.7889
+      },
+      "test_classification_report": "                                 precision    recall  f1-score   support\n\n                 Battery Issues       0.89      0.71      0.79       182\n                Charging Issues       0.99      0.72      0.83       185\n            Payment and Billing       0.69      0.68      0.69       182\n        Service and Maintenance       0.63      0.83      0.72       180\nSoftware and Application Issues       0.75      0.81      0.78       198\n            Vehicle Performance       0.89      0.97      0.93       166\n\n                       accuracy                           0.78      1093\n                      macro avg       0.81      0.79      0.79      1093\n                   weighted avg       0.80      0.78      0.79      1093\n",
+      "confusion_matrix": [
+        [
+          129,
+          0,
+          14,
+          21,
+          15,
+          3
+        ],
+        [
+          11,
+          134,
+          10,
+          18,
+          11,
+          1
+        ],
+        [
+          1,
+          1,
+          124,
+          29,
+          21,
+          6
+        ],
+        [
+          3,
+          1,
+          19,
+          150,
+          4,
+          3
+        ],
+        [
+          0,
+          0,
+          12,
+          19,
+          160,
+          7
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          2,
+          161
+        ]
+      ],
+      "language_wise_test": {
+        "English": {
+          "samples": 1093,
+          "accuracy": 0.785,
+          "f1_weighted": 0.7869
+        }
+      }
+    },
+    "priority": {
+      "best_model": "Random Forest",
+      "classes": [
+        "Critical",
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "validation_comparison": {
+        "Logistic Regression": {
+          "accuracy": 0.828,
+          "precision_weighted": 0.8305,
+          "recall_weighted": 0.828,
+          "f1_weighted": 0.8274,
+          "f1_macro": 0.6757
+        },
+        "Multinomial Naive Bayes": {
+          "accuracy": 0.6972,
+          "precision_weighted": 0.7128,
+          "recall_weighted": 0.6972,
+          "f1_weighted": 0.6827,
+          "f1_macro": 0.3752
+        },
+        "Support Vector Machine": {
+          "accuracy": 0.839,
+          "precision_weighted": 0.8371,
+          "recall_weighted": 0.839,
+          "f1_weighted": 0.8313,
+          "f1_macro": 0.5392
+        },
+        "Random Forest": {
+          "accuracy": 0.8554,
+          "precision_weighted": 0.8645,
+          "recall_weighted": 0.8554,
+          "f1_weighted": 0.8423,
+          "f1_macro": 0.6027
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.8618,
+        "precision_weighted": 0.8687,
+        "recall_weighted": 0.8618,
+        "f1_weighted": 0.8511,
+        "f1_macro": 0.5322
+      },
+      "test_classification_report": "              precision    recall  f1-score   support\n\n    Critical       1.00      0.23      0.38        52\n        High       0.89      0.82      0.86       466\n         Low       0.00      0.00      0.00         5\n      Medium       0.84      0.96      0.90       570\n\n    accuracy                           0.86      1093\n   macro avg       0.68      0.50      0.53      1093\nweighted avg       0.87      0.86      0.85      1093\n",
+      "confusion_matrix": [
+        [
+          12,
+          21,
+          1,
+          18
+        ],
+        [
+          0,
+          382,
+          1,
+          83
+        ],
+        [
+          0,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          20,
+          2,
+          548
+        ]
+      ],
+      "language_wise_test": {
+        "English": {
+          "samples": 1093,
+          "accuracy": 0.8618,
+          "f1_weighted": 0.8511
+        }
+      }
+    },
+    "sentiment": {
+      "best_model": "Random Forest",
+      "classes": [
+        "Negative",
+        "Neutral",
+        "Positive"
+      ],
+      "validation_comparison": {
+        "Logistic Regression": {
+          "accuracy": 0.989,
+          "precision_weighted": 0.9904,
+          "recall_weighted": 0.989,
+          "f1_weighted": 0.9897,
+          "f1_macro": 0.6878
+        },
+        "Multinomial Naive Bayes": {
+          "accuracy": 0.9844,
+          "precision_weighted": 0.9827,
+          "recall_weighted": 0.9844,
+          "f1_weighted": 0.9805,
+          "f1_macro": 0.5312
+        },
+        "Support Vector Machine": {
+          "accuracy": 0.989,
+          "precision_weighted": 0.99,
+          "recall_weighted": 0.989,
+          "f1_weighted": 0.9895,
+          "f1_macro": 0.6664
+        },
+        "Random Forest": {
+          "accuracy": 0.9899,
+          "precision_weighted": 0.991,
+          "recall_weighted": 0.9899,
+          "f1_weighted": 0.9903,
+          "f1_macro": 0.7037
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.9881,
+        "precision_weighted": 0.9888,
+        "recall_weighted": 0.9881,
+        "f1_weighted": 0.9883,
+        "f1_macro": 0.6394
+      },
+      "test_classification_report": "              precision    recall  f1-score   support\n\n    Negative       1.00      1.00      1.00      1074\n     Neutral       0.42      0.56      0.48         9\n    Positive       0.50      0.40      0.44        10\n\n    accuracy                           0.99      1093\n   macro avg       0.64      0.65      0.64      1093\nweighted avg       0.99      0.99      0.99      1093\n",
+      "confusion_matrix": [
+        [
+          1071,
+          2,
+          1
+        ],
+        [
+          1,
+          5,
+          3
+        ],
+        [
+          1,
+          5,
+          4
+        ]
+      ],
+      "language_wise_test": {
+        "English": {
+          "samples": 1093,
+          "accuracy": 0.9881,
+          "f1_weighted": 0.9883
+        }
+      }
+    }
+  }
+}

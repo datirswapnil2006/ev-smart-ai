@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Databases & Large Raw Datasets
+*.db
+*.sqlite
+*.sqlite3
+complaints.csv
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

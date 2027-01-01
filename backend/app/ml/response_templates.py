@@ -1,0 +1,415 @@
+"""
+Predefined multilingual response templates for all 6 EV support categories
+and fallback/clarification states across all 10 supported languages.
+"""
+
+from __future__ import annotations
+
+from typing import Dict
+
+# Category templates keyed by language -> category
+RESPONSE_TEMPLATES: Dict[str, Dict[str, str]] = {
+    "English": {
+        "Battery Issues": (
+            "We understand you are experiencing a battery issue with your EV. "
+            "Please avoid deep discharges, monitor any dashboard thermal warnings, "
+            "and let us create a support ticket for a BMS diagnostic check."
+        ),
+        "Charging Issues": (
+            "We understand that your EV is experiencing a charging issue. "
+            "Please check the charging connector, power supply/MCB, and vehicle charging status. "
+            "If the issue continues, we can create a support ticket for further assistance."
+        ),
+        "Payment and Billing": (
+            "We are sorry for the billing or payment inconvenience. "
+            "Please keep your transaction ID and charging session timestamp handy. "
+            "You can create a support ticket so our billing team can verify and process any refund."
+        ),
+        "Software and Application Issues": (
+            "We understand you are facing a software or mobile app issue. "
+            "Please ensure your EV app and vehicle firmware are on the latest version and try restarting. "
+            "If the problem persists, please create a support ticket for our connected-vehicle team."
+        ),
+        "Vehicle Performance": (
+            "We take vehicle performance and safety concerns seriously. "
+            "If you notice limp mode, abnormal motor noise, or braking changes, please drive safely and pull over if needed. "
+            "Create a support ticket for an immediate technician inspection."
+        ),
+        "Service and Maintenance": (
+            "We are happy to assist with your EV service and maintenance request. "
+            "Please share your preferred service center and vehicle registration details by creating a support ticket."
+        ),
+    },
+    "Hindi": {
+        "Battery Issues": (
+            "हम समझते हैं कि आपको अपनी ईवी की बैटरी में समस्या आ रही है। "
+            "कृपया बैटरी चेतावनी लाइट पर ध्यान दें और बीएमएस जांच के लिए सपोर्ट टिकट बनाएं।"
+        ),
+        "Charging Issues": (
+            "हम समझते हैं कि आपकी ईवी चार्जिंग में समस्या आ रही है। "
+            "कृपया चार्जर कनेक्टर, एमसीबी और चार्जिंग स्टेटस जांचें। समस्या बनी रहने पर सपोर्ट टिकट बनाएं।"
+        ),
+        "Payment and Billing": (
+            "बिलिंग या पेमेंट में हुई असुविधा के लिए खेद है। "
+            "कृपया अपना ट्रांजैक्शन आईडी तैयार रखें और रिफंड/जांच के लिए सपोर्ट टिकट बनाएं।"
+        ),
+        "Software and Application Issues": (
+            "हम समझते हैं कि आपको ईवी ऐप या सॉफ्टवेयर में समस्या आ रही है। "
+            "कृपया ऐप अपडेट जांचें और दोबारा लॉगिन करें। समस्या जारी रहने पर सपोर्ट टिकट बनाएं।"
+        ),
+        "Vehicle Performance": (
+            "वाहन के प्रदर्शन और सुरक्षा से जुड़ी समस्या को हम गंभीरता से लेते हैं। "
+            "कृपया सुरक्षित रूप से गाड़ी रोकें और तुरंत जांच के लिए सपोर्ट टिकट बनाएं।"
+        ),
+        "Service and Maintenance": (
+            "हम आपकी ईवी सर्विस और मेंटेनेंस अनुरोध में सहायता के लिए तैयार हैं। "
+            "कृपया अपनी पसंदीदा तारीख और सर्विस सेंटर के लिए सपोर्ट टिकट बनाएं।"
+        ),
+    },
+    "Marathi": {
+        "Battery Issues": (
+            "तुमच्या ईव्हीच्या बॅटरीमध्ये समस्या येत असल्याचे आम्ही समजतो. "
+            "कृपया डॅशबोर्डवरील अलर्ट तपासा आणि बीएमएस तपासणीसाठी सपोर्ट तिकीट तयार करा."
+        ),
+        "Charging Issues": (
+            "तुमच्या ईव्ही चार्जिंगमध्ये अडचण येत असल्याचे आम्ही समजतो. "
+            "कृपया चार्जर कनेक्टर आणि एमसीबी तपासा. समस्या कायम राहिल्यास सपोर्ट तिकीट तयार करा."
+        ),
+        "Payment and Billing": (
+            "पेमेंट किंवा बिलातील अडचणीबद्दल आम्ही दिलगीर आहोत. "
+            "कृपया व्यवहार क्रमांक (Transaction ID) देऊन परताव्यासाठी सपोर्ट तिकीट तयार करा."
+        ),
+        "Software and Application Issues": (
+            "तुम्हाला ईव्ही मोबाईल अॅप किंवा सॉफ्टवेअरमध्ये समस्या येत आहे. "
+            "कृपया अॅप अपडेट तपासा आणि समस्येच्या निराकरणासाठी सपोर्ट तिकीट तयार करा."
+        ),
+        "Vehicle Performance": (
+            "गाडीच्या कार्यक्षमतेबाबतची तुमची तक्रार महत्त्वाची आहे. "
+            "कृपया सुरक्षितपणे गाडी बाजूला घ्या आणि त्वरित तपासणीसाठी सपोर्ट तिकीट तयार करा."
+        ),
+        "Service and Maintenance": (
+            "तुमच्या ईव्ही सर्व्हिस आणि देखभालीच्या विनंतीसाठी आम्ही मदत करण्यास तयार आहोत. "
+            "कृपया अधिक मदतीसाठी सपोर्ट तिकीट तयार करा."
+        ),
+    },
+    "Bengali": {
+        "Battery Issues": (
+            "আপনার ইভির ব্যাটারিতে সমস্যা হচ্ছে বুঝতে পেরেছি। "
+            "অনুগ্রহ করে ড্যাশবোর্ডের সতর্কতা লক্ষ্য করুন এবং বিএমএস পরীক্ষার জন্য একটি সাপোর্ট টিকিট তৈরি করুন।"
+        ),
+        "Charging Issues": (
+            "আপনার ইভি চার্জিংয়ে সমস্যা হচ্ছে বুঝতে পেরেছি। "
+            "অনুগ্রহ করে চার্জার সংযোগ ও এমসিবি পরীক্ষা করুন। সমস্যা থাকলে সাপোর্ট টিকিট তৈরি করুন।"
+        ),
+        "Payment and Billing": (
+            "পেমেন্ট বা বিলিং সমস্যার জন্য আমরা দুঃখিত। "
+            "আপনার ট্রানজ্যাকশন আইডি সহ রিফান্ড যাচাইয়ের জন্য একটি সাপোর্ট টিকিট তৈরি করুন।"
+        ),
+        "Software and Application Issues": (
+            "আপনার ইভি অ্যাপ বা সফটওয়্যারে সমস্যা হচ্ছে বুঝতে পেরেছি। "
+            "অনুগ্রহ করে অ্যাপ আপডেট পরীক্ষা করুন এবং প্রয়োজনে সাপোর্ট টিকিট তৈরি করুন।"
+        ),
+        "Vehicle Performance": (
+            "গাড়ির পারফরম্যান্স ও নিরাপত্তা সংক্রান্ত বিষয়টি আমরা গুরুত্বের সাথে দেখছি। "
+            "অনুগ্রহ করে নিরাপদ স্থানে গাড়ি থামিয়ে দ্রুত পরীক্ষার জন্য সাপোর্ট টিকিট তৈরি করুন।"
+        ),
+        "Service and Maintenance": (
+            "আপনার ইভি সার্ভিস ও রক্ষণাবেক্ষণের অনুরোধে সাহায্য করতে আমরা প্রস্তুত। "
+            "অনুগ্রহ করে বিস্তারিত জানাতে একটি সাপোর্ট টিকিট তৈরি করুন।"
+        ),
+    },
+    "Tamil": {
+        "Battery Issues": (
+            "உங்கள் EV பேட்டரியில் சிக்கல் உள்ளதை நாங்கள் புரிந்துகொள்கிறோம். "
+            "தயவுசெய்து டாஷ்போர்டு எச்சரிக்கையை சரிபார்த்து, BMS பரிசோதனைக்கு சப்போர்ட் டிக்கெட் உருவாக்கவும்."
+        ),
+        "Charging Issues": (
+            "உங்கள் EV சார்ஜிங்கில் சிக்கல் உள்ளதை நாங்கள் புரிந்துகொள்கிறோம். "
+            "சார்ஜர் இணைப்பு மற்றும் MCB-ஐ சரிபார்க்கவும். சிக்கல் தொடர்ந்தால் சப்போர்ட் டிக்கெட் உருவாக்கவும்."
+        ),
+        "Payment and Billing": (
+            "கட்டணம் அல்லது பில்லிங் சிரமத்திற்கு வருந்துகிறோம். "
+            "பரிவர்த்தனை எண்ணுடன் (Transaction ID) பணம் திரும்பப் பெற சப்போர்ட் டிக்கெட் உருவாக்கவும்."
+        ),
+        "Software and Application Issues": (
+            "உங்கள் EV மொபைல் ஆப் அல்லது மென்பொருளில் சிக்கல் உள்ளதை அறிகிறோம். "
+            "ஆப் அப்டேட்டை சரிபார்த்து, தீர்வுக்கு சப்போர்ட் டிக்கெட் உருவாக்கவும்."
+        ),
+        "Vehicle Performance": (
+            "வாகனத்தின் செயல்திறன் மற்றும் பாதுகாப்பு குறித்து நாங்கள் தீவிரமாக கவனம் செலுத்துகிறோம். "
+            "பாதுகாப்பாக வாகனத்தை நிறுத்தி உடனடி பரிசோதனைக்கு சப்போர்ட் டிக்கெட் உருவாக்கவும்."
+        ),
+        "Service and Maintenance": (
+            "உங்கள் EV சர்வீஸ் மற்றும் பராமரிப்பு கோரிக்கைக்கு உதவ நாங்கள் தயாராக உள்ளோம். "
+            "தயவுசெய்து சப்போர்ட் டிக்கெட் உருவாக்கவும்."
+        ),
+    },
+    "Telugu": {
+        "Battery Issues": (
+            "మీ EV బ్యాటరీలో సమస్య ఉన్నట్లు మేము అర్థం చేసుకున్నాము. "
+            "దయచేసి డ్యాష్‌బోర్డ్ హెచ్చరికలను గమనించి, BMS తనిఖీ కోసం సపోర్ట్ టికెట్ క్రియేట్ చేయండి."
+        ),
+        "Charging Issues": (
+            "మీ EV ఛార్జింగ్‌లో సమస్య ఉన్నట్లు మేము అర్థం చేసుకున్నాము. "
+            "ఛార్జర్ కనెక్టర్ మరియు MCB ని తనిఖీ చేయండి. సమస్య కొనసాగితే సపోర్ట్ టికెట్ క్రియేట్ చేయండి."
+        ),
+        "Payment and Billing": (
+            "చెల్లింపు లేదా బిల్లింగ్ అసౌకర్యానికి మేము చింతిస్తున్నాము. "
+            "దయచేసి మీ ట్రాన్సాక్షన్ ఐడితో రీఫండ్ కోసం సపోర్ట్ టికెట్ క్రియేట్ చేయండి."
+        ),
+        "Software and Application Issues": (
+            "మీరు EV యాప్ లేదా సాఫ్ట్‌వేర్ సమస్యను ఎదుర్కొంటున్నారని అర్థమైంది. "
+            "దయచేసి యాప్ అప్‌డేట్ తనిఖీ చేసి, అవసరమైతే సపోర్ట్ టికెట్ క్రియేట్ చేయండి."
+        ),
+        "Vehicle Performance": (
+            "వాహన పనితీరు మరియు భద్రతా సమస్యలను మేము తీవ్రంగా పరిగణిస్తాము. "
+            "దయచేసి సురక్షితంగా వాహనాన్ని ఆపి, తక్షణ తనిఖీ కోసం సపోర్ట్ టికెట్ క్రియేట్ చేయండి."
+        ),
+        "Service and Maintenance": (
+            "మీ EV సర్వీస్ మరియు మెయింటెనెన్స్ అభ్యర్థనలో సహాయం చేయడానికి మేము సిద్ధంగా ఉన్నాము. "
+            "దయచేసి సపోర్ట్ టికెట్ క్రియేట్ చేయండి."
+        ),
+    },
+    "Kannada": {
+        "Battery Issues": (
+            "ನಿಮ್ಮ EV ಬ್ಯಾಟರಿಯಲ್ಲಿ ಸಮಸ್ಯೆ ಇರುವುದನ್ನು ನಾವು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇವೆ. "
+            "ದಯವಿಟ್ಟು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಎಚ್ಚರಿಕೆ ಗಮನಿಸಿ ಮತ್ತು BMS ತಪಾಸಣೆಗಾಗಿ ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಿ."
+        ),
+        "Charging Issues": (
+            "ನಿಮ್ಮ EV ಚಾರ್ಜಿಂಗ್‌ನಲ್ಲಿ ಸಮಸ್ಯೆ ಇರುವುದನ್ನು ನಾವು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇವೆ. "
+            "ಚಾರ್ಜರ್ ಕನೆಕ್ಟರ್ ಮತ್ತು MCB ಪರಿಶೀಲಿಸಿ. ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಿ."
+        ),
+        "Payment and Billing": (
+            "ಪಾವತಿ ಅಥವಾ ಬಿಲ್ಲಿಂಗ್ ಅನಾನುಕೂಲತೆಗಾಗಿ ನಾವು ವಿಷಾದಿಸುತ್ತೇವೆ. "
+            "ಮರುಪಾವತಿ ಪರಿಶೀಲನೆಗಾಗಿ ದಯವಿಟ್ಟು ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಿ."
+        ),
+        "Software and Application Issues": (
+            "ನಿಮ್ಮ EV ಆ್ಯಪ್ ಅಥವಾ ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ ಸಮಸ್ಯೆ ಇರುವುದನ್ನು ನಾವು ಗಮನಿಸಿದ್ದೇವೆ. "
+            "ದಯವಿಟ್ಟು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಿ."
+        ),
+        "Vehicle Performance": (
+            "ವಾಹನದ ಕಾರ್ಯಕ್ಷಮತೆ ಮತ್ತು ಸುರಕ್ಷತೆಯ ಸಮಸ್ಯೆಗಳನ್ನು ನಾವು ಗಂಭೀರವಾಗಿ ಪರಿಗಣಿಸುತ್ತೇವೆ. "
+            "ದಯವಿಟ್ಟು ಸುರಕ್ಷಿತವಾಗಿ ನಿಲ್ಲಿಸಿ ಮತ್ತು ತಕ್ಷಣದ ತಪಾಸಣೆಗಾಗಿ ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಿ."
+        ),
+        "Service and Maintenance": (
+            "ನಿಮ್ಮ EV ಸರ್ವಿಸ್ ಮತ್ತು ನಿರ್ವಹಣಾ ವಿನಂತಿಗೆ ಸಹಾಯ ಮಾಡಲು ನಾವು ಸಿದ್ಧರಿದ್ದೇವೆ. "
+            "ದಯವಿಟ್ಟು ಸಪೋರ್ಟ್ ಟಿಕೆಟ್ ರಚಿಸಿ."
+        ),
+    },
+    "Malayalam": {
+        "Battery Issues": (
+            "നിങ്ങളുടെ EV ബാറ്ററിയിൽ പ്രശ്നമുണ്ടെന്ന് ഞങ്ങൾ മനസ്സിലാക്കുന്നു. "
+            "ദയവായി ഡാഷ്‌ബോർഡ് മുന്നറിയിപ്പുകൾ പരിശോധിച്ച് BMS പരിശോധനയ്ക്കായി ഒരു സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുക."
+        ),
+        "Charging Issues": (
+            "നിങ്ങളുടെ EV ചാർജിംഗിൽ പ്രശ്നമുണ്ടെന്ന് ഞങ്ങൾ മനസ്സിലാക്കുന്നു. "
+            "ചാർജർ കണക്ടറും MCB-യും പരിശോധിക്കുക. പ്രശ്നം തുടരുകയാണെങ്കിൽ സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുക."
+        ),
+        "Payment and Billing": (
+            "പേയ്‌മെന്റ് അല്ലെങ്കിൽ ബില്ലിംഗ് ബുദ്ധിമുട്ടിൽ ഞങ്ങൾ ഖേദിക്കുന്നു. "
+            "റീഫണ്ട് പരിശോധനയ്ക്കായി ദയവായി സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുക."
+        ),
+        "Software and Application Issues": (
+            "EV മൊബൈൽ ആപ്പിലോ സോഫ്റ്റ്‌വെയറിലോ പ്രശ്നമുണ്ടെന്ന് ഞങ്ങൾ മനസ്സിലാക്കുന്നു. "
+            "ദയവായി ആപ്പ് അപ്‌ഡേറ്റ് പരിശോധിച്ച് സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുക."
+        ),
+        "Vehicle Performance": (
+            "വാഹനത്തിന്റെ പ്രകടനവും സുരക്ഷയുമായി ബന്ധപ്പെട്ട പ്രശ്നങ്ങൾ ഞങ്ങൾ ഗൗരവമായി കാണുന്നു. "
+            "ദയവായി സുരക്ഷിതമായി നിർത്തി പരിശോധനയ്ക്കായി സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുക."
+        ),
+        "Service and Maintenance": (
+            "നിങ്ങളുടെ EV സർവീസ് അഭ്യർത്ഥനയിൽ സഹായിക്കാൻ ഞങ്ങൾ തയ്യാറാണ്. "
+            "ദയവായി ഒരു സപ്പോർട്ട് ടിക്കറ്റ് സൃഷ്ടിക്കുക."
+        ),
+    },
+    "Gujarati": {
+        "Battery Issues": (
+            "અમે સમજીએ છીએ કે તમારી EV ની બેટરીમાં સમસ્યા છે. "
+            "કૃપા કરીને ડેશબોર્ડ ચેતવણી તપાસો અને BMS તપાસ માટે સપોર્ટ ટિકિટ બનાવો."
+        ),
+        "Charging Issues": (
+            "અમે સમજીએ છીએ કે તમારી EV ચાર્જિંગમાં સમસ્યા છે. "
+            "કૃપા કરીને ચાર્જર કનેક્ટર અને MCB તપાસો. સમસ્યા ચાલુ રહે તો સપોર્ટ ટિકિટ બનાવો."
+        ),
+        "Payment and Billing": (
+            "પેમેન્ટ અથવા બિલિંગની અસુવિધા બદલ અમે દિલગીર છીએ. "
+            "રિફંડની તપાસ માટે કૃપા કરીને સપોર્ટ ટિકિટ બનાવો."
+        ),
+        "Software and Application Issues": (
+            "તમને EV મોબાઇલ એપ અથવા સોફ્ટવેરમાં સમસ્યા આવી રહી છે. "
+            "કૃપા કરીને એપ અપડેટ તપાસો અને મદદ માટે સપોર્ટ ટિકિટ બનાવો."
+        ),
+        "Vehicle Performance": (
+            "વાહનના પર્ફોર્મન્સ અને સલામતી અંગેની સમસ્યાને અમે ગંભીરતાથી લઈએ છીએ. "
+            "કૃપા કરીને સુરક્ષિત રીતે વાહન રોકો અને તપાસ માટે સપોર્ટ ટિકિટ બનાવો."
+        ),
+        "Service and Maintenance": (
+            "તમારી EV સર્વિસ અને મેન્ટેનન્સ વિનંતીમાં મદદ કરવા અમે તૈયાર છીએ. "
+            "કૃપા કરીને સપોર્ટ ટિકિટ બનાવો."
+        ),
+    },
+    "Punjabi": {
+        "Battery Issues": (
+            "ਅਸੀਂ ਸਮਝਦੇ ਹਾਂ ਕਿ ਤੁਹਾਡੀ EV ਦੀ ਬੈਟਰੀ ਵਿੱਚ ਸਮੱਸਿਆ ਆ ਰਹੀ ਹੈ। "
+            "ਕਿਰਪਾ ਕਰਕੇ ਡੈਸ਼ਬੋਰਡ ਚੇਤਾਵਨੀ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ BMS ਜਾਂਚ ਲਈ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਓ।"
+        ),
+        "Charging Issues": (
+            "ਅਸੀਂ ਸਮਝਦੇ ਹਾਂ ਕਿ ਤੁਹਾਡੀ EV ਚਾਰਜਿੰਗ ਵਿੱਚ ਸਮੱਸਿਆ ਆ ਰਹੀ ਹੈ। "
+            "ਕਿਰਪਾ ਕਰਕੇ ਚਾਰਜਰ ਕਨੈਕਟਰ ਅਤੇ MCB ਦੀ ਜਾਂਚ ਕਰੋ। ਸਮੱਸਿਆ ਜਾਰੀ ਰਹਿਣ 'ਤੇ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਓ।"
+        ),
+        "Payment and Billing": (
+            "ਭੁਗਤਾਨ ਜਾਂ ਬਿਲਿੰਗ ਦੀ ਅਸੁਵਿਧਾ ਲਈ ਸਾਨੂੰ ਖੇਦ ਹੈ। "
+            "ਰਿਫੰਡ ਦੀ ਜਾਂਚ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਓ।"
+        ),
+        "Software and Application Issues": (
+            "ਅਸੀਂ ਸਮਝਦੇ ਹਾਂ ਕਿ ਤੁਹਾਨੂੰ EV ਮੋਬਾਈਲ ਐਪ ਜਾਂ ਸਾਫਟਵੇਅਰ ਵਿੱਚ ਸਮੱਸਿਆ ਆ ਰਹੀ ਹੈ। "
+            "ਕਿਰਪਾ ਕਰਕੇ ਐਪ ਅਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਓ।"
+        ),
+        "Vehicle Performance": (
+            "ਵਾਹਨ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਅਤੇ ਸੁਰੱਖਿਆ ਸੰਬੰਧੀ ਸਮੱਸਿਆ ਨੂੰ ਅਸੀਂ ਗੰਭੀਰਤਾ ਨਾਲ ਲੈਂਦੇ ਹਾਂ। "
+            "ਕਿਰਪਾ ਕਰਕੇ ਸੁਰੱਖਿਅਤ ਤਰੀਕੇ ਨਾਲ ਗੱਡੀ ਰੋਕੋ ਅਤੇ ਜਾਂਚ ਲਈ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਓ।"
+        ),
+        "Service and Maintenance": (
+            "ਅਸੀਂ ਤੁਹਾਡੀ EV ਸਰਵਿਸ ਬੇਨਤੀ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਤਿਆਰ ਹਾਂ। "
+            "ਕਿਰਪਾ ਕਰਕੇ ਸਪੋਰਟ ਟਿਕਟ ਬਣਾਓ।"
+        ),
+    },
+    "Turkish": {
+        "Battery Issues": (
+            "Elektrikli aracınızın bataryasıyla ilgili bir sorun yaşadığınızı anlıyoruz. "
+            "Lütfen gösterge panelindeki termal uyarıları kontrol edin ve BMS teşhisi için bir destek talebi oluşturun."
+        ),
+        "Charging Issues": (
+            "Elektrikli aracınızın şarjı ile ilgili bir sorun yaşadığınızı anlıyoruz. "
+            "Lütfen şarj kablosunu, sigortayı (MCB) ve şarj durumunu kontrol edin. Sorun devam ederse destek talebi oluşturun."
+        ),
+        "Payment and Billing": (
+            "Ödeme veya faturalandırma konusunda yaşadığınız aksaklık için üzgünüz. "
+            "Lütfen işlem numaranızı hazır bulundurun ve iade incelemesi için bir destek talebi oluşturun."
+        ),
+        "Software and Application Issues": (
+            "Mobil uygulama veya araç yazılımı ile ilgili bir sorun yaşadığınızı anlıyoruz. "
+            "Lütfen uygulamanın ve araç yazılımının güncel olduğundan emin olun; sorun sürerse destek talebi oluşturun."
+        ),
+        "Vehicle Performance": (
+            "Araç performansı ve güvenlik bildirimlerini ciddiyetle ele alıyoruz. "
+            "Güvenli bir şekilde kenara çekin ve acil teknisyen incelemesi için bir destek talebi oluşturun."
+        ),
+        "Service and Maintenance": (
+            "Elektrikli aracınızın servis ve bakım talebinde size yardımcı olmaktan memnuniyet duyarız. "
+            "Lütfen tercih ettiğiniz servis merkezini belirterek bir destek talebi oluşturun."
+        ),
+    },
+    "Persian": {
+        "Battery Issues": (
+            "متوجه هستیم که با باتری خودروی برقی خود دچار مشکل شده‌اید. "
+            "لطفاً هشدارهای حرارتی داشبورد را بررسی کنید و برای بررسی BMS یک تیکت پشتیبانی ثبت نمایید."
+        ),
+        "Charging Issues": (
+            "متوجه هستیم که خودروی برقی شما در شارژ شدن مشکل دارد. "
+            "لطفاً اتصال شارژر و فیوز برق را بررسی کنید. در صورت ادامه مشکل، تیکت پشتیبانی ثبت نمایید."
+        ),
+        "Payment and Billing": (
+            "بابت مشکل در پرداخت یا صورت‌حساب پوزش می‌طلبیم. "
+            "لطفاً شناسه تراکنش خود را نگه دارید و برای بررسی و بازپرداخت، تیکت پشتیبانی ثبت کنید."
+        ),
+        "Software and Application Issues": (
+            "متوجه هستیم که در نرم‌افزار یا اپلیکیشن موبایل خودرو با مشکل مواجه شده‌اید. "
+            "لطفاً نسخه جدید اپلیکیشن را بررسی کنید و در صورت تداوم مشکل، تیکت پشتیبانی ثبت نمایید."
+        ),
+        "Vehicle Performance": (
+            "ما مسائل مربوط به عملکرد و ایمنی خودرو را بسیار جدی می‌گیریم. "
+            "لطفاً در مکانی امن توقف کنید و برای بررسی فوری تکنسین، تیکت پشتیبانی ثبت نمایید."
+        ),
+        "Service and Maintenance": (
+            "با کمال میل در زمینه سرویس و نگهداری خودروی برقی به شما کمک می‌کنیم. "
+            "لطفاً برای ثبت زمان و مرکز سرویس مورد نظر، تیکت پشتیبانی ایجاد کنید."
+        ),
+    },
+}
+
+FALLBACK_TEMPLATES: Dict[str, Dict[str, str]] = {
+    "empty": {
+        "English": "Please describe your EV issue so our support system can assist you.",
+        "Hindi": "कृपया अपनी ईवी समस्या लिखें ताकि हम आपकी सहायता कर सकें।",
+        "Marathi": "कृपया तुमची ईव्ही समस्या लिहा जेणेकरून आम्ही मदत करू शकू.",
+        "Bengali": "অনুগ্রহ করে আপনার ইভি সমস্যাটি লিখুন যাতে আমরা সাহায্য করতে পারি।",
+        "Tamil": "நாங்கள் உதவ உங்கள் EV பிரச்சனையைத் தெரிவிக்கவும்.",
+        "Telugu": "మేము సహాయం చేయడానికి దయచేసి మీ EV సమస్యను వివరించండి.",
+        "Kannada": "ನಾವು ಸಹಾಯ ಮಾಡಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ EV ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ.",
+        "Malayalam": "ഞങ്ങൾക്ക് സഹായിക്കാൻ ദയവായി നിങ്ങളുടെ EV പ്രശ്നം വിവരിക്കുക.",
+        "Gujarati": "કૃપા કરીને તમારી EV સમસ્યા જણાવો જેથી અમે મદਦ કરી શકીએ.",
+        "Punjabi": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ EV ਸਮੱਸਿਆ ਲਿਖੋ ਤਾਂ ਜੋ ਅਸੀਂ ਮਦਦ ਕਰ ਸਕੀਏ।",
+    },
+    "low_confidence": {
+        "English": (
+            "I am not fully certain about your EV issue from the message provided. "
+            "Could you please share more details (e.g., battery, charging, billing, app, performance, or service)?"
+        ),
+        "Hindi": (
+            "आपके संदेश से समस्या पूरी तरह स्पष्ट नहीं है। "
+            "कृपया थोड़ा और विवरण दें (जैसे बैटरी, चार्जिंग, बिलिंग, ऐप, परफॉर्मेंस या सर्विस)।"
+        ),
+        "Marathi": (
+            "तुमच्या संदेशावरून समस्या पूर्णपणे स्पष्ट होत नाही. "
+            "कृपया अधिक तपशील द्या (उदा. बॅटरी, चार्जिंग, बिलिंग, अॅप किंवा सर्व्हिस)."
+        ),
+        "Bengali": (
+            "আপনার বার্তাটি থেকে সমস্যাটি পুরোপুরি স্পষ্ট নয়। "
+            "অনুগ্রহ করে আরও কিছু তথ্য দিন (যেমন ব্যাটারি, চার্জিং, বিলিং, অ্যাপ বা সার্ভিস)।"
+        ),
+        "Tamil": (
+            "உங்கள் செய்தியிலிருந்து சிக்கல் முழுமையாகத் தெளிவாகவில்லை. "
+            "பேட்டரி, சார்ஜிங், பில்லிங், ஆப் அல்லது சர்வீஸ் குறித்து மேலும் விவரங்களைப் பகிரவும்."
+        ),
+        "Telugu": (
+            "మీ సందేశం నుండి సమస్య పూర్తిగా స్పష్టంగా లేదు. "
+            "దయచేసి మరిన్ని వివరాలు అందించండి (బ్యాటరీ, ఛార్జింగ్, బిల్లింగ్, యాప్ లేదా సర్వీస్)."
+        ),
+        "Kannada": (
+            "ನಿಮ್ಮ ಸಂದೇಶದಿಂದ ಸಮಸ್ಯೆ ಸಂಪೂರ್ಣವಾಗಿ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ. "
+            "ದಯವಿಟ್ಟು ಹೆಚ್ಚಿನ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ (ಬ್ಯಾಟರಿ, ಚಾರ್ಜಿಂಗ್, ಬಿಲ್ಲಿಂಗ್, ಆ್ಯಪ್ ಅಥವಾ ಸರ್ವಿಸ್)."
+        ),
+        "Malayalam": (
+            "നിങ്ങളുടെ സന്ദേശത്തിൽ നിന്ന് പ്രശ്നം പൂർണ്ണമായി വ്യക്തമല്ല. "
+            "ദയവായി കൂടുതൽ വിവരങ്ങൾ നൽകുക (ബാറ്ററി, ചാർജിംഗ്, ബില്ലിംഗ്, ആപ്പ് അല്ലെങ്കിൽ സർവീസ്)."
+        ),
+        "Gujarati": (
+            "તમારા સંદેશથી સમસ્યા સંપૂર્ણ રીતે સ્પષ્ટ નથી. "
+            "કૃપા કરીને વધુ વિગતો આપો (બેટરી, ચાર્જિંગ, બિલિંગ, એપ અથવા સર્વિસ)."
+        ),
+        "Punjabi": (
+            "ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਤੋਂ ਸਮੱਸਿਆ ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਪੱਸ਼ਟ ਨਹੀਂ ਹੈ। "
+            "ਕਿਰਪਾ ਕਰਕੇ ਹੋਰ ਵੇਰਵੇ ਸਾਂਝੇ ਕਰੋ (ਬੈਟਰੀ, ਚਾਰਜਿੰਗ, ਬਿਲਿੰਗ, ਐਪ ਜਾਂ ਸਰਵਿਸ)।"
+        ),
+        "Turkish": (
+            "Gönderdiğiniz mesajdan sorununuz tam olarak anlaşılamadı. "
+            "Lütfen daha fazla ayrıntı paylaşın (ör. batarya, şarj, fatura, uygulama veya servis)."
+        ),
+        "Persian": (
+            "مشکل خودروی شما از پیام ارسالی کاملاً مشخص نیست. "
+            "لطفاً جزئیات بیشتری (مانند باتری، شارژ، صورت‌حساب، اپلیکیشن یا سرویس) بنویسید."
+        ),
+    },
+    "unsupported": {
+        "English": (
+            "The language of your message is currently not supported. "
+            "Please write in English, Turkish, Persian, or one of our 9 supported Indian languages "
+            "(Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi)."
+        ),
+    },
+}
+
+
+def get_response_template(
+    category: str,
+    language: str,
+    state: str = "normal",
+) -> str:
+    """Return a localized response template for normal predictions or edge states."""
+    if state in FALLBACK_TEMPLATES:
+        lang_map = FALLBACK_TEMPLATES[state]
+        return lang_map.get(language, lang_map["English"])
+
+    lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
+    return lang_templates.get(category, RESPONSE_TEMPLATES["English"].get(category, ""))
