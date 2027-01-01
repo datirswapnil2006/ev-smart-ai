@@ -8,6 +8,8 @@ returns localized predefined responses with graceful edge-case handling.
 
 from __future__ import annotations
 
+import json
+import logging
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -18,10 +20,13 @@ import numpy as np
 from app.ml.intent_engine import detect_ticket_intent, evaluate_ticket_recommendation
 from app.ml.language_config import SUPPORTED_LANGUAGES, detect_language
 from app.ml.preprocessing import clean_text, tokenize_text
-from app.ml.response_templates import get_response_template
+from app.ml.response_templates import get_response_template, get_response_with_type
+
+logger = logging.getLogger("ev_smart_ai")
 
 DEFAULT_MODELS_DIR = Path(__file__).resolve().parents[2] / "models"
 LOW_CONFIDENCE_THRESHOLD = 0.38
+AMBIGUOUS_CATEGORY_THRESHOLD = 0.72
 NON_EV_CONFIDENCE_THRESHOLD = 0.58
 
 EV_DOMAIN_HINTS = frozenset(
@@ -95,6 +100,58 @@ class EVPredictionEngine:
         confidence = round(float(probs[best_idx]), 4)
         label = str(self.label_encoders[encoder_key].inverse_transform([best_idx])[0])
         return label, confidence
+
+    def _disambiguate_category(
+        self,
+        raw_message: str,
+        X: Any,
+        cat_label: str,
+        cat_conf: float,
+    ) -> tuple[str, float]:
+        """Resolve cross-category overlap (e.g. 'wallet debited for charging') when ML confidence is moderate."""
+        if cat_conf >= AMBIGUOUS_CATEGORY_THRESHOLD:
+            return cat_label, cat_conf
+
+        msg = raw_message.lower()
+        target_override: Optional[str] = None
+        if any(k in msg for k in ("wallet", "debited", "deducted", "refund", "twice", "duplicate", "invoice", "gst", "upi", "payment", "billing")):
+            target_override = "Payment or refund"
+        elif any(k in msg for k in ("otp", "password", "forgot password", "sign up", "register", "locked account", "log in", "login", "sign in")):
+            if not any(k in msg for k in ("app crash", "crashes", "won't open", "loading")):
+                target_override = "Account"
+        elif any(k in msg for k in ("app crash", "crashes", "mobile app", "bluetooth", "ota", "firmware")):
+            target_override = "App problem"
+        elif any(k in msg for k in ("wallbox", "mcb", "plug in", "charging gun", "dc fast", "rfid")):
+            target_override = "Charging"
+
+        if target_override and target_override != cat_label:
+            classes = list(self.label_encoders["category"].classes_)
+            if target_override in classes:
+                probs = self.category_model.predict_proba(X)[0]
+                idx = classes.index(target_override)
+                return target_override, round(float(max(cat_conf, probs[idx])), 4)
+
+        return cat_label, cat_conf
+
+    def _log_prediction_debug(
+        self,
+        user_message: str,
+        predicted_category: str,
+        predicted_priority: str,
+        predicted_sentiment: str,
+        category_confidence: float,
+        selected_response_type: str,
+    ) -> None:
+        """Log structured ML prediction & response selection metadata for backend debugging only."""
+        debug_payload = {
+            "user_message": user_message,
+            "predicted_category": predicted_category,
+            "predicted_priority": predicted_priority,
+            "predicted_sentiment": predicted_sentiment,
+            "category_confidence": category_confidence,
+            "selected_response_type": selected_response_type,
+        }
+        logger.info("ML_RESPONSE_DEBUG %s", json.dumps(debug_payload, ensure_ascii=False))
 
     def predict(
         self,
@@ -233,6 +290,7 @@ class EVPredictionEngine:
             )
 
         cat_label, cat_conf = self._predict_single(self.category_model, X, "category")
+        cat_label, cat_conf = self._disambiguate_category(stripped, X, cat_label, cat_conf)
         pri_label, pri_conf = self._predict_single(self.priority_model, X, "priority")
         sen_label, sen_conf = self._predict_single(self.sentiment_model, X, "sentiment")
 
@@ -241,6 +299,8 @@ class EVPredictionEngine:
         # 5. Low-confidence or unrelated non-EV English text fallback
         has_ev_hint = (detected_lang != "English") or any(tok in EV_DOMAIN_HINTS for tok in tokens)
         if not has_ev_hint or cat_conf < LOW_CONFIDENCE_THRESHOLD:
+            fallback_text, resp_type = get_response_with_type("", response_lang, state="low_confidence")
+            self._log_prediction_debug(stripped, cat_label, pri_label, sen_label, cat_conf, resp_type)
             return PredictionResult(
                 original_message=raw_msg,
                 cleaned_message=cleaned,
@@ -253,11 +313,23 @@ class EVPredictionEngine:
                 priority_confidence=pri_conf,
                 sentiment_confidence=sen_conf,
                 overall_confidence=overall_conf,
-                suggested_response=get_response_template("", response_lang, state="low_confidence"),
+                suggested_response=fallback_text,
                 needs_clarification=True,
                 is_supported_language=True,
                 status="low_confidence",
             )
+
+        response_text, resp_type = get_response_with_type(
+            cat_label,
+            response_lang,
+            state="normal",
+            priority=pri_label,
+            sentiment=sen_label,
+            message=stripped,
+            ticket_intent=decision.ticket_intent,
+            requires_confirmation=decision.requires_confirmation,
+        )
+        self._log_prediction_debug(stripped, cat_label, pri_label, sen_label, cat_conf, resp_type)
 
         return PredictionResult(
             original_message=raw_msg,
@@ -271,16 +343,7 @@ class EVPredictionEngine:
             priority_confidence=pri_conf,
             sentiment_confidence=sen_conf,
             overall_confidence=overall_conf,
-            suggested_response=get_response_template(
-                cat_label,
-                response_lang,
-                state="normal",
-                priority=pri_label,
-                sentiment=sen_label,
-                message=stripped,
-                ticket_intent=decision.ticket_intent,
-                requires_confirmation=decision.requires_confirmation,
-            ),
+            suggested_response=response_text,
             needs_clarification=False,
             is_supported_language=True,
             status="ok",

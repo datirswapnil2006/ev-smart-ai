@@ -13,31 +13,31 @@ RESPONSE_TEMPLATES: Dict[str, Dict[str, str]] = {
         "Battery Issues": (
             "We understand you are experiencing a battery issue with your EV. "
             "Please avoid deep discharges, monitor any dashboard thermal warnings, "
-            "and let us create a support ticket for a BMS diagnostic check."
+            "and try a full AC slow charge to recalibrate the Battery Management System (BMS)."
         ),
         "Charging Issues": (
             "We understand that your EV is experiencing a charging issue. "
-            "Please check the charging connector, power supply/MCB, and vehicle charging status. "
-            "If the issue continues, we can create a support ticket for further assistance."
+            "Please inspect the charging connector, check the power supply/MCB, and verify the vehicle charging port status."
         ),
         "Payment and Billing": (
             "We are sorry for the billing or payment inconvenience. "
-            "Please keep your transaction ID and charging session timestamp handy. "
-            "You can create a support ticket so our billing team can verify and process any refund."
+            "Please check your recent transaction history and keep your transaction ID and charging session timestamp handy for verification."
+        ),
+        "Account": (
+            "We can help with your EV account access. "
+            "Please verify your registered email or phone number, check for any verification OTP in spam/SMS, and try signing in again."
         ),
         "Software and Application Issues": (
             "We understand you are facing a software or mobile app issue. "
-            "Please ensure your EV app and vehicle firmware are on the latest version and try restarting. "
-            "If the problem persists, please create a support ticket for our connected-vehicle team."
+            "Please ensure your EV app and vehicle firmware are on the latest version, clear the app cache, and restart the app."
         ),
         "Vehicle Performance": (
             "We take vehicle performance and safety concerns seriously. "
-            "If you notice limp mode, abnormal motor noise, or braking changes, please drive safely and pull over if needed. "
-            "Create a support ticket for an immediate technician inspection."
+            "If you notice limp mode, abnormal motor noise, or braking changes, please drive cautiously and pull over safely if needed."
         ),
         "Service and Maintenance": (
-            "We are happy to assist with your EV service and maintenance request. "
-            "Please share your preferred service center and vehicle registration details by creating a support ticket."
+            "We are happy to assist with your EV service, warranty, or maintenance request. "
+            "Please keep your vehicle registration number (VIN) and preferred service center details ready."
         ),
     },
     "Hindi": {
@@ -401,39 +401,56 @@ FALLBACK_TEMPLATES: Dict[str, Dict[str, str]] = {
 }
 
 
-# Context-aware response variations by priority/sentiment/symptom (100% custom NLP, no external LLM)
+# Context-aware response variations by category & customer message context (100% custom NLP, no external LLM)
 ENGLISH_SYMPTOM_TEMPLATES = {
     "Battery Issues": [
-        (("overheat", "thermal", "smoke", "burn", "fire", "hot"), "CRITICAL ALERT: Please pull over safely, power off the vehicle immediately, and keep a safe distance. Do not attempt to charge an overheating battery. Create a Critical support ticket for emergency roadside & BMS inspection."),
-        (("bms", "p0a80", "error", "code", "fault"), "Your vehicle has logged a Battery Management System (BMS) fault code. Please avoid high-speed driving or DC fast charging and create a support ticket with the error code photo for remote diagnostics."),
-        (("health", "report", "cost", "normal", "warranty", "percentage"), "Battery health (SOH) naturally stabilizes around 85–92% over the first 2–3 years. You can view your full cell-balance diagnostic report in the Service portal or book a capacity check via a support ticket."),
-        (("drain", "fast", "quick", "range", "drop", "soc"), "Rapid battery drain can be caused by high HVAC load, tire pressure, or cell imbalance. Please try a full 100% AC slow charge to recalibrate the BMS, and create a support ticket if range remains low."),
+        (("overheat", "thermal", "smoke", "burn", "fire", "hot"), "CRITICAL ALERT: Please pull over safely, power off the vehicle immediately, and keep a safe distance. Do not attempt to charge an overheating battery until a technician inspects it."),
+        (("bms", "p0a80", "error", "code", "fault"), "Your vehicle has logged a Battery Management System (BMS) fault code. Please avoid high-speed driving or DC fast charging and note the exact error code on the dashboard for diagnostics."),
+        (("health", "report", "soh", "normal", "warranty", "percentage"), "Battery health (SOH) naturally stabilizes around 85–92% over the first 2–3 years. You can view your cell-balance diagnostic report in the Service portal or schedule a capacity check."),
+        (("drain", "fast", "quick", "range", "drop", "soc"), "Rapid battery drain can be caused by high HVAC load, low tire pressure, or cell imbalance. Try a full 100% AC slow charge to recalibrate the BMS and monitor your range."),
     ],
     "Charging Issues": [
-        (("mcb", "trip", "wallbox", "home", "breaker"), "Your home wallbox is tripping the MCB, which usually indicates an earthing/ground-fault or amperage overload. Please have an electrician inspect the dedicated 32A/16A line and create a support ticket."),
-        (("rfid", "card", "station", "public", "timeout", "stopped"), "Public DC fast charging interruptions are often caused by RFID/app session handshakes or charger-side limits. Try re-authenticating via the EV app or switching connectors, and create a ticket with the station ID if it persists."),
-        (("jam", "stuck", "unlock", "release", "gun", "latch"), "If the charging gun is locked in the port, try locking and unlocking the vehicle doors twice or using the manual emergency release cable in the trunk/bonnet. Create a ticket immediately if it remains latched."),
+        (("mcb", "trip", "wallbox", "home", "breaker"), "Your home wallbox is tripping the MCB, which usually indicates an earthing/ground-fault or amperage overload. Please have a certified electrician inspect the dedicated 32A/16A line."),
+        (("slow", "speed", "kw", "taking too long", "hours", "low rate"), "Slow charging speeds can occur when the battery is very hot/cold, above 80% SOC (tapering), or when a shared public charger splits power. Check your vehicle's charging current limit in the settings."),
+        (("rfid", "card", "station", "public", "timeout", "stopped", "network"), "Public DC fast charging interruptions are often caused by RFID/app session handshakes or charger-side limits. Try re-authenticating via the EV app, switching connectors, or trying an adjacent bay."),
+        (("jam", "stuck", "unlock", "release", "gun", "latch"), "If the charging gun is locked in the port, try locking and unlocking the vehicle doors twice or using the manual emergency release cable in the trunk/bonnet."),
+        (("not charging", "won't charge", "refuses", "no power", "error"), "Please check that the charging gun is firmly seated until it clicks, verify the charger indicator light and MCB/power supply, and ensure no scheduled charging timer is delaying the session."),
     ],
     "Payment and Billing": [
-        (("twice", "duplicate", "double", "refund", "debited", "deducted"), "Duplicate wallet debits or failed-session holds are automatically reversed within 3–5 business days. Please create a support ticket with your transaction ID so our billing team can expedite the refund."),
-        (("gst", "invoice", "tax", "bill", "statement", "email"), "You can download GST-compliant monthly charging invoices and annual expense summaries from the Billing section. Create a support ticket if your GSTIN needs to be updated on past invoices."),
+        (("twice", "duplicate", "double", "debited", "deducted", "charged extra"), "Duplicate wallet debits or double charges for a single charging session are investigated against your session logs. Please keep your transaction ID and session timestamp ready—pending pre-authorization holds usually reverse within 3–5 business days."),
+        (("refund", "pending", "failed", "money", "wallet", "upi", "card"), "For failed payments or pending refunds, please check your wallet transaction status first. Most failed-session holds reverse automatically within 3–5 business days; otherwise, our billing team can trace it using your transaction ID."),
+        (("gst", "invoice", "tax", "bill", "statement", "receipt", "email"), "You can download GST-compliant monthly charging invoices and billing statements from the Billing section. If your GSTIN needs to be updated on past invoices, our billing team can assist."),
+    ],
+    "Account": [
+        (("otp", "verification", "code", "sms", "not receiving"), "If you are not receiving your login OTP, please confirm your mobile number/email is entered with the correct country code, check your SMS spam/blocked folder, and wait 60 seconds before requesting a new code."),
+        (("password", "reset", "forgot", "locked", "lockout"), "To regain access to your account, use the 'Forgot Password' link on the Sign In screen to receive a reset link. If your account was temporarily locked after multiple attempts, wait 15 minutes before retrying."),
+        (("register", "registration", "signup", "sign up", "create account", "new account"), "For EV account registration, ensure you use an active email address and phone number not already linked to another vehicle profile, and complete the verification step."),
+        (("profile", "email", "phone", "update", "details", "login", "log in", "sign in"), "For EV account login or profile updates, verify your registered email/phone, clear browser or app session data, and sign in again."),
     ],
     "Software and Application Issues": [
-        (("ota", "firmware", "freeze", "froze", "stuck", "blank", "screen"), "An interrupted OTA firmware update requires a soft infotainment reset (hold the steering/console reset buttons for 15 seconds). If the screen stays blank, create a Critical support ticket for workshop recovery."),
-        (("crash", "login", "sign-up", "android", "ios", "app"), "Please clear the EV app cache, update to the latest version from the App Store/Play Store, and sign in again. If crashes continue, create a support ticket with your phone OS and app version."),
-        (("key", "bluetooth", "pair", "remote", "ac"), "Digital key and remote AC commands require active vehicle cellular/Bluetooth sync. Re-pair your smartphone from the vehicle settings menu or create a support ticket for connected-car reset."),
+        (("crash", "crashes", "loading", "load", "won't open", "android", "ios", "app"), "If the EV mobile app is crashing or failing to load, please force-close the app, clear the app cache, update to the latest version from the App Store/Play Store, and restart your device."),
+        (("ota", "firmware", "freeze", "froze", "blank", "infotainment"), "An interrupted OTA firmware update requires a soft infotainment reset (hold the steering/console reset buttons for 15 seconds). Ensure the vehicle has strong cellular/Wi-Fi signal before retrying."),
+        (("key", "bluetooth", "pair", "remote", "ac", "sync", "connect"), "Digital key, Bluetooth, and remote AC commands require active vehicle cellular/Bluetooth sync. Re-pair your smartphone from the vehicle settings menu and ensure background permissions are enabled."),
     ],
     "Vehicle Performance": [
-        (("limp", "lost power", "stall", "30 km", "steering", "brake"), "SAFETY NOTICE: Limp mode, sudden power loss, or stiff steering indicates a drivetrain/safety protection event. Please pull over safely, restart the vehicle after 2 minutes, and create a Critical support ticket immediately."),
-        (("regen", "regenerative", "braking", "downhill"), "Regenerative braking strength is automatically reduced when the battery is above 95% SOC or too cold. If regen remains weak below 80% SOC, create a support ticket for brake/inverter calibration."),
-        (("noise", "whining", "vibrat", "sound"), "Abnormal motor whining or acceleration vibration should be inspected by an EV technician. Please create a support ticket noting the speed range where the sound occurs."),
+        (("limp", "lost power", "stall", "30 km", "steering", "brake"), "SAFETY NOTICE: Limp mode, sudden power loss, or stiff steering indicates a drivetrain/safety protection event. Please pull over safely, turn off the vehicle for 2 minutes, and have it inspected before highway driving."),
+        (("regen", "regenerative", "braking", "downhill"), "Regenerative braking strength is automatically reduced when the battery is above 95% SOC or too cold. If regen remains weak below 80% SOC, a brake/inverter calibration check is recommended."),
+        (("noise", "whining", "vibrat", "sound"), "Abnormal motor whining or acceleration vibration should be inspected by an EV technician. Note the exact speed range where the sound occurs so diagnostics can pinpoint it quickly."),
     ],
     "Service and Maintenance": [
-        (("reschedule", "appointment", "checklist", "10,000", "20,000", "schedule"), "You can reschedule your periodic EV inspection or request the 10,000/20,000 km maintenance checklist by creating a support ticket with your preferred date and service center."),
-        (("warranty", "certificate", "portal", "claim"), "Extended warranty certificates typically sync within 48 hours of activation. Create a support ticket with your VIN/registration number so we can link your certificate."),
-        (("airbag", "warning", "light", "days", "update"), "We apologize for the service delay or post-service warning light. Please create a high-priority support ticket so our service escalation manager can contact the workshop immediately."),
+        (("reschedule", "appointment", "checklist", "10,000", "20,000", "schedule", "book"), "You can schedule or reschedule your periodic EV inspection and review the 10,000/20,000 km maintenance checklist through the Service section with your preferred service center."),
+        (("warranty", "certificate", "portal", "claim", "coverage"), "Standard and extended EV warranty coverage (including battery and drivetrain) is linked to your VIN. Warranty certificates typically sync within 48 hours of activation."),
+        (("airbag", "warning", "light", "days", "delay", "workshop"), "We apologize for any service delay or post-service warning light. Please note your job-card number so our service team can prioritize a workshop follow-up."),
     ],
 }
+
+GENERAL_EV_TEMPLATES = [
+    (("tire", "tyre", "pressure", "psi", "service interval", "maintenance schedule"), "Recommended EV tire pressure is typically 36–42 PSI (check the driver-side door jamb placard for your exact model). Routine EV service intervals are generally every 10,000–15,000 km or 12 months for brake fluid, cabin filter, and battery/coolant inspection."),
+    (("regen", "regenerative", "one pedal", "braking"), "Regenerative braking recovers kinetic energy when you lift off the accelerator or brake, feeding power back into the high-voltage battery. It is naturally limited when the battery is above 95% charge or in very cold temperatures."),
+    (("fast charging", "dc", "ac", "80%", "battery life", "charging tip"), "For daily driving, charging to 80% on AC slow/home charging helps preserve long-term lithium-ion battery health. DC fast charging is ideal for highway trips and automatically tapers above 80% to protect the cells."),
+    (("range", "mileage", "cold", "winter", "ac"), "EV driving range depends on speed, terrain, ambient temperature, and HVAC usage. Using Eco mode, maintaining proper tire pressure, and pre-conditioning the cabin while plugged in can improve real-world range."),
+    (("warranty", "battery warranty"), "Most EVs include an 8-year / 160,000 km high-voltage battery warranty alongside the standard vehicle warranty. Check your owner's manual or Service portal for model-specific terms."),
+]
 
 POSITIVE_TEMPLATES = {
     "English": "Thank you for your positive feedback! We are glad to hear your EV experience is going smoothly. Let us know anytime if you need further assistance.",
@@ -537,6 +554,83 @@ def _resolve_category_key(category: str, message: str = "") -> str:
             return "Vehicle Performance"
         return "Service and Maintenance"
     return CATEGORY_ALIAS_MAP.get(category, category)
+def get_response_with_type(
+    category: str,
+    language: str,
+    state: str = "normal",
+    priority: str = "Medium",
+    sentiment: str = "Negative",
+    message: str = "",
+    ticket_intent: str = "troubleshooting",
+    requires_confirmation: bool = False,
+) -> tuple[str, str]:
+    """Return (localized context-aware response, selected_response_type) for logging and delivery."""
+    if state in FALLBACK_TEMPLATES:
+        lang_map = FALLBACK_TEMPLATES[state]
+        return lang_map.get(language, lang_map["English"]), f"fallback:{state}"
+
+    if ticket_intent == "decline_ticket":
+        return (
+            INTENT_TEMPLATES["decline_ticket"].get(language, INTENT_TEMPLATES["decline_ticket"]["English"]),
+            "intent:decline_ticket",
+        )
+
+    if ticket_intent == "ticket_status_enquiry":
+        return (
+            INTENT_TEMPLATES["ticket_status_enquiry"].get(language, INTENT_TEMPLATES["ticket_status_enquiry"]["English"]),
+            "intent:ticket_status_enquiry",
+        )
+
+    if ticket_intent == "emergency":
+        base_em = INTENT_TEMPLATES["emergency"].get(language, INTENT_TEMPLATES["emergency"]["English"])
+        if requires_confirmation:
+            suffix = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"])
+            return f"{base_em}{suffix}", "intent:emergency+ticket_offer"
+        return base_em, "intent:emergency"
+
+    if ticket_intent in {"ticket_creation_request", "human_support_request"}:
+        offer = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"]).strip()
+        return offer, f"intent:{ticket_intent}"
+
+    if sentiment == "Positive" and state == "normal" and not requires_confirmation and ticket_intent != "general_enquiry":
+        return POSITIVE_TEMPLATES.get(language, POSITIVE_TEMPLATES["English"]), "sentiment:positive"
+
+    msg_lower = message.lower()
+
+    # Dedicated handling for general informational EV questions (no ticket suggestion)
+    if ticket_intent == "general_enquiry" and language == "English":
+        for keywords, response_text in GENERAL_EV_TEMPLATES:
+            if any(kw in msg_lower for kw in keywords):
+                return response_text, "general_ev:context_match"
+
+    resolved_cat = _resolve_category_key(category, message=message)
+    response_type = f"category:{resolved_cat}"
+
+    base_resp = ""
+    if language == "English" and resolved_cat in ENGLISH_SYMPTOM_TEMPLATES:
+        for keywords, response_text in ENGLISH_SYMPTOM_TEMPLATES[resolved_cat]:
+            if any(kw in msg_lower for kw in keywords):
+                base_resp = response_text
+                response_type = f"symptom:{resolved_cat}"
+                break
+
+    if not base_resp:
+        lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
+        lookup_cat = (
+            "Software and Application Issues"
+            if (resolved_cat == "Account" and "Account" not in lang_templates)
+            else resolved_cat
+        )
+        base_resp = lang_templates.get(lookup_cat, RESPONSE_TEMPLATES["English"].get(lookup_cat, ""))
+        response_type = f"template:{lookup_cat}"
+
+    if requires_confirmation and base_resp:
+        suffix = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"])
+        return f"{base_resp}{suffix}", f"{response_type}+ticket_offer"
+
+    return base_resp, response_type
+
+
 def get_response_template(
     category: str,
     language: str,
@@ -548,53 +642,14 @@ def get_response_template(
     requires_confirmation: bool = False,
 ) -> str:
     """Return a localized, context-aware response tailored to intent, category, priority, sentiment, and symptoms."""
-    if state in FALLBACK_TEMPLATES:
-        lang_map = FALLBACK_TEMPLATES[state]
-        return lang_map.get(language, lang_map["English"])
-
-    if ticket_intent == "decline_ticket":
-        return INTENT_TEMPLATES["decline_ticket"].get(language, INTENT_TEMPLATES["decline_ticket"]["English"])
-
-    if ticket_intent == "ticket_status_enquiry":
-        return INTENT_TEMPLATES["ticket_status_enquiry"].get(language, INTENT_TEMPLATES["ticket_status_enquiry"]["English"])
-
-    if ticket_intent == "emergency":
-        base_em = INTENT_TEMPLATES["emergency"].get(language, INTENT_TEMPLATES["emergency"]["English"])
-        if requires_confirmation:
-            suffix = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"])
-            return f"{base_em}{suffix}"
-        return base_em
-
-    if sentiment == "Positive" and state == "normal" and not requires_confirmation:
-        return POSITIVE_TEMPLATES.get(language, POSITIVE_TEMPLATES["English"])
-
-    resolved_cat = _resolve_category_key(category, message=message)
-
-    base_resp = ""
-    if language == "English":
-        if resolved_cat == "Account":
-            base_resp = (
-                "For EV account access, password reset, or profile updates, please verify your registered email/phone "
-                "and try resetting your password from the Sign In screen."
-            )
-        elif resolved_cat in ENGLISH_SYMPTOM_TEMPLATES:
-            msg_lower = message.lower()
-            for keywords, response_text in ENGLISH_SYMPTOM_TEMPLATES[resolved_cat]:
-                if any(kw in msg_lower for kw in keywords):
-                    base_resp = response_text
-                    break
-
-    if not base_resp:
-        lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
-        lookup_cat = "Software and Application Issues" if resolved_cat == "Account" else resolved_cat
-        base_resp = lang_templates.get(lookup_cat, RESPONSE_TEMPLATES["English"].get(lookup_cat, ""))
-
-    if ticket_intent in {"ticket_creation_request", "human_support_request"}:
-        offer = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"]).strip()
-        return offer
-
-    if requires_confirmation and base_resp:
-        suffix = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"])
-        return f"{base_resp}{suffix}"
-
-    return base_resp
+    text, _ = get_response_with_type(
+        category=category,
+        language=language,
+        state=state,
+        priority=priority,
+        sentiment=sentiment,
+        message=message,
+        ticket_intent=ticket_intent,
+        requires_confirmation=requires_confirmation,
+    )
+    return text
