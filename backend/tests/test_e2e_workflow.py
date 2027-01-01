@@ -73,7 +73,7 @@ def test_complete_customer_and_admin_lifecycle(e2e_client: TestClient):
     )
     assert chat.status_code == 200
     c_data = chat.json()
-    assert c_data["predicted_category"] == "Charging Issues"
+    assert c_data["predicted_category"] == "Charging"
     assert c_data["detected_language"] == "English"
     assert c_data["response_language"] == "Malayalam"
     conv_id = c_data["conversation_id"]

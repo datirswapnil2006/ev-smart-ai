@@ -14,12 +14,39 @@ from app.schemas.schemas import (
     TicketCreateRequest,
     TicketListResponse,
     TicketOut,
+    TicketPredictRequest,
+    TicketPredictResponse,
     TicketUpdateRequest,
 )
 from app.services.ml_service import get_prediction_engine
 from app.utils.security import get_current_user, require_admin
 
 router = APIRouter(prefix="/api/tickets", tags=["Support Tickets"])
+
+
+@router.post("/predict", response_model=TicketPredictResponse)
+def predict_ticket_fields(
+    payload: TicketPredictRequest,
+    _current_user: User = Depends(get_current_user),
+) -> TicketPredictResponse:
+    """Predict category, priority, and sentiment for New Ticket form preview without creating a ticket."""
+    engine = get_prediction_engine()
+    pred = engine.predict(
+        f"{payload.subject.strip()}. {payload.description.strip()}",
+        preferred_language=payload.preferred_language,
+    )
+    return TicketPredictResponse(
+        predicted_category=pred.predicted_category,
+        predicted_priority=pred.predicted_priority,
+        predicted_sentiment=pred.predicted_sentiment,
+        detected_language=pred.detected_language,
+        confidence={
+            "category": pred.category_confidence,
+            "priority": pred.priority_confidence,
+            "sentiment": pred.sentiment_confidence,
+            "overall": pred.overall_confidence,
+        },
+    )
 
 
 @router.post("", response_model=TicketOut, status_code=status.HTTP_201_CREATED)

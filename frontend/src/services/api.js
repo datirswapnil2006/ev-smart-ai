@@ -33,12 +33,11 @@ export const SUPPORTED_LANGUAGES = [
 ];
 
 export const EV_CATEGORIES = [
-  "Battery Issues",
-  "Charging Issues",
-  "Payment and Billing",
-  "Software and Application Issues",
-  "Vehicle Performance",
-  "Service and Maintenance",
+  "Charging",
+  "Payment or refund",
+  "Account",
+  "App problem",
+  "Something else",
 ];
 
 export const authAPI = {
@@ -57,6 +56,7 @@ export const chatAPI = {
 };
 
 export const ticketsAPI = {
+  predict: (data) => api.post("/api/tickets/predict", data).then((r) => r.data),
   create: (data) => api.post("/api/tickets", data).then((r) => r.data),
   list: (params) => api.get("/api/tickets", { params }).then((r) => r.data),
   get: (id) => api.get(`/api/tickets/${id}`).then((r) => r.data),

@@ -20,6 +20,9 @@ export default function TicketsPage() {
   const [showModal, setShowModal] = useState(false);
   const [newSubject, setNewSubject] = useState("");
   const [newDesc, setNewDesc] = useState("");
+  const [newCategory, setNewCategory] = useState("");
+  const [mlPreview, setMlPreview] = useState(null);
+  const [predicting, setPredicting] = useState(false);
   const [creating, setCreating] = useState(false);
   const { addToast } = useToast();
 
@@ -50,6 +53,23 @@ export default function TicketsPage() {
     fetchTickets();
   };
 
+  const handlePredictPreview = async () => {
+    if (!newSubject.trim() || !newDesc.trim() || predicting) return;
+    setPredicting(true);
+    try {
+      const pred = await ticketsAPI.predict({
+        subject: newSubject.trim(),
+        description: newDesc.trim(),
+      });
+      setMlPreview(pred);
+      setNewCategory(pred.predicted_category);
+    } catch (err) {
+      addToast(err.response?.data?.detail || "Could not analyze ticket text.", "error");
+    } finally {
+      setPredicting(false);
+    }
+  };
+
   const handleCreate = async (e) => {
     e.preventDefault();
     if (!newSubject.trim() || !newDesc.trim()) return;
@@ -58,11 +78,18 @@ export default function TicketsPage() {
       const created = await ticketsAPI.create({
         subject: newSubject.trim(),
         description: newDesc.trim(),
+        category: newCategory || undefined,
+        priority: mlPreview?.predicted_priority || undefined,
+        sentiment: mlPreview?.predicted_sentiment || undefined,
+        language: mlPreview?.detected_language || undefined,
+        confidence: mlPreview?.confidence?.overall ?? undefined,
       });
-      addToast(`Ticket ${created.ticket_code} created with ML category: ${created.category}`, "success");
+      addToast(`Ticket ${created.ticket_code} created (${created.category})`, "success");
       setShowModal(false);
       setNewSubject("");
       setNewDesc("");
+      setNewCategory("");
+      setMlPreview(null);
       fetchTickets();
     } catch (err) {
       addToast(err.response?.data?.detail || "Failed to create ticket.", "error");
@@ -232,13 +259,17 @@ export default function TicketsPage() {
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <h3 className="text-lg font-bold text-slate-900 mb-1">Create Support Ticket</h3>
             <p className="text-xs text-slate-500 mb-4">
-              Category, priority, sentiment, and language will be automatically predicted by our custom ML models.
+              Enter your subject and description, preview the custom ML prediction, and confirm or correct the category before submitting.
             </p>
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Subject</label>
+                <div className="flex justify-between mb-1">
+                  <label className="block text-sm font-medium text-slate-700">Subject</label>
+                  <span className="text-[11px] text-slate-400">{newSubject.length}/100</span>
+                </div>
                 <input
                   type="text"
+                  maxLength={100}
                   value={newSubject}
                   onChange={(e) => setNewSubject(e.target.value)}
                   placeholder="Brief summary of the EV issue"
@@ -246,17 +277,60 @@ export default function TicketsPage() {
                   required
                 />
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
+                <div className="flex justify-between mb-1">
+                  <label className="block text-sm font-medium text-slate-700">Description</label>
+                  <span className="text-[11px] text-slate-400">{newDesc.length}/1000</span>
+                </div>
                 <textarea
                   rows={4}
+                  maxLength={1000}
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
-                  placeholder="Describe your EV issue in any supported language..."
+                  placeholder="Describe your EV issue in detail..."
                   className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
                   required
                 />
               </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={handlePredictPreview}
+                  disabled={predicting || !newSubject.trim() || !newDesc.trim()}
+                  className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+                >
+                  {predicting ? "Predicting..." : "Analyze with AI"}
+                </button>
+                {mlPreview && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <PriorityBadge priority={mlPreview.predicted_priority} />
+                    <SentimentBadge sentiment={mlPreview.predicted_sentiment} />
+                    <span className="text-slate-600 font-medium">
+                      Confidence: {(mlPreview.confidence.overall * 100).toFixed(1)}%
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Category {mlPreview ? "(AI Suggested — You May Correct)" : ""}
+                </label>
+                <select
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:outline-none"
+                  required
+                >
+                  <option value="">Select a category...</option>
+                  {EV_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
@@ -267,7 +341,7 @@ export default function TicketsPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={creating}
+                  disabled={creating || !newCategory}
                   className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
                 >
                   {creating ? "Submitting..." : "Submit Ticket"}

@@ -519,6 +519,24 @@ INTENT_TEMPLATES = {
 }
 
 
+CATEGORY_ALIAS_MAP = {
+    "Charging": "Charging Issues",
+    "Payment or refund": "Payment and Billing",
+    "App problem": "Software and Application Issues",
+    "Account": "Account",
+    "Something else": "Something else",
+}
+
+
+def _resolve_category_key(category: str, message: str = "") -> str:
+    if category == "Something else":
+        m = message.lower()
+        if any(k in m for k in ("battery", "bms", "soc", "range", "drain", "overheat", "thermal")):
+            return "Battery Issues"
+        if any(k in m for k in ("motor", "brake", "regen", "limp", "power", "speed", "steering")):
+            return "Vehicle Performance"
+        return "Service and Maintenance"
+    return CATEGORY_ALIAS_MAP.get(category, category)
 def get_response_template(
     category: str,
     language: str,
@@ -550,17 +568,26 @@ def get_response_template(
     if sentiment == "Positive" and state == "normal" and not requires_confirmation:
         return POSITIVE_TEMPLATES.get(language, POSITIVE_TEMPLATES["English"])
 
+    resolved_cat = _resolve_category_key(category, message=message)
+
     base_resp = ""
-    if language == "English" and category in ENGLISH_SYMPTOM_TEMPLATES:
-        msg_lower = message.lower()
-        for keywords, response_text in ENGLISH_SYMPTOM_TEMPLATES[category]:
-            if any(kw in msg_lower for kw in keywords):
-                base_resp = response_text
-                break
+    if language == "English":
+        if resolved_cat == "Account":
+            base_resp = (
+                "For EV account access, password reset, or profile updates, please verify your registered email/phone "
+                "and try resetting your password from the Sign In screen."
+            )
+        elif resolved_cat in ENGLISH_SYMPTOM_TEMPLATES:
+            msg_lower = message.lower()
+            for keywords, response_text in ENGLISH_SYMPTOM_TEMPLATES[resolved_cat]:
+                if any(kw in msg_lower for kw in keywords):
+                    base_resp = response_text
+                    break
 
     if not base_resp:
         lang_templates = RESPONSE_TEMPLATES.get(language, RESPONSE_TEMPLATES["English"])
-        base_resp = lang_templates.get(category, RESPONSE_TEMPLATES["English"].get(category, ""))
+        lookup_cat = "Software and Application Issues" if resolved_cat == "Account" else resolved_cat
+        base_resp = lang_templates.get(lookup_cat, RESPONSE_TEMPLATES["English"].get(lookup_cat, ""))
 
     if ticket_intent in {"ticket_creation_request", "human_support_request"}:
         offer = INTENT_TEMPLATES["ticket_offer_suffix"].get(language, INTENT_TEMPLATES["ticket_offer_suffix"]["English"]).strip()

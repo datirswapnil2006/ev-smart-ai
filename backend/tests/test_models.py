@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 import joblib
 
-SAVED_DIR = Path(__file__).resolve().parents[1] / "saved_models"
+SAVED_DIR = Path(__file__).resolve().parents[1] / "models"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.ml.preprocessing import clean_text
@@ -40,7 +40,7 @@ def test_saved_artifacts_exist_and_predict():
     pri_label = label_encoders["priority"].inverse_transform([pri_idx])[0]
     sen_label = label_encoders["sentiment"].inverse_transform([sen_idx])[0]
 
-    assert cat_label == "Charging Issues"
+    assert cat_label == "Charging"
     assert pri_label in {"Low", "Medium", "High", "Critical"}
     assert sen_label == "Negative"
 

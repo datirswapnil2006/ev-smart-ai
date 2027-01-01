@@ -112,9 +112,23 @@ class ConversationOut(BaseModel):
 
 
 # --- Support Tickets ---
+class TicketPredictRequest(BaseModel):
+    subject: str = Field(..., min_length=2, max_length=100)
+    description: str = Field(..., min_length=3, max_length=1000)
+    preferred_language: Optional[str] = Field(default=None, max_length=40)
+
+
+class TicketPredictResponse(BaseModel):
+    predicted_category: str
+    predicted_priority: str
+    predicted_sentiment: str
+    detected_language: str
+    confidence: Dict[str, float]
+
+
 class TicketCreateRequest(BaseModel):
-    subject: str = Field(..., min_length=3, max_length=200)
-    description: str = Field(..., min_length=3, max_length=4000)
+    subject: str = Field(..., min_length=3, max_length=100)
+    description: str = Field(..., min_length=3, max_length=1000)
     category: Optional[str] = Field(default=None, max_length=100)
     priority: Optional[str] = Field(default=None, max_length=30)
     sentiment: Optional[str] = Field(default=None, max_length=30)

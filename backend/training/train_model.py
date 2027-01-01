@@ -48,8 +48,9 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from app.ml.preprocessing import prepare_splits_and_features
 
-DATASET_PATH = BACKEND_DIR / "datasets" / "ev_training_dataset.csv"
-SAVED_MODELS_DIR = BACKEND_DIR / "saved_models"
+DATASET_PATH = BACKEND_DIR / "data" / "processed" / "consolidated_dataset.csv"
+SAVED_MODELS_DIR = BACKEND_DIR / "models"
+MIRROR_MODELS_DIR = BACKEND_DIR / "saved_models"
 DOCS_DIR = ROOT_DIR / "docs"
 REPORT_PATH = DOCS_DIR / "model_evaluation_report.md"
 METADATA_PATH = SAVED_MODELS_DIR / "model_metadata.json"
@@ -118,7 +119,7 @@ def generate_markdown_report(metadata: Dict[str, Any]) -> str:
         "# EV Smart AI – Model Evaluation Report (Phase 3)",
         "",
         f"**Generated At (UTC):** {metadata['trained_at_utc']}  ",
-        f"**Dataset:** `backend/datasets/ev_training_dataset.csv` ({metadata['dataset_rows']} records)  ",
+        f"**Dataset:** `backend/data/processed/consolidated_dataset.csv` ({metadata['dataset_rows']} records)  ",
         f"**Split Sizes:** Train = {metadata['split_sizes']['train']}, "
         f"Validation = {metadata['split_sizes']['val']}, "
         f"Test = {metadata['split_sizes']['test']}  ",
@@ -184,6 +185,12 @@ def generate_markdown_report(metadata: Dict[str, Any]) -> str:
 
 def train_and_evaluate() -> Dict[str, Any]:
     df = pd.read_csv(DATASET_PATH)
+    if "ticket_text" not in df.columns:
+        df["ticket_text"] = (
+            df["subject"].fillna("").astype(str).str.strip()
+            + ". "
+            + df["description"].fillna("").astype(str).str.strip()
+        ).str.strip(". ")
     splits = prepare_splits_and_features(df)
 
     SAVED_MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -266,6 +273,13 @@ def train_and_evaluate() -> Dict[str, Any]:
     report_md = generate_markdown_report(metadata)
     with open(REPORT_PATH, "w", encoding="utf-8") as f:
         f.write(report_md)
+
+    # Mirror to backend/saved_models for backward compatibility
+    import shutil
+    MIRROR_MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    for item in SAVED_MODELS_DIR.iterdir():
+        if item.is_file():
+            shutil.copy2(item, MIRROR_MODELS_DIR / item.name)
 
     print(f"\nSaved models and metadata to {SAVED_MODELS_DIR}")
     print(f"Saved evaluation report to {REPORT_PATH}")

@@ -20,18 +20,21 @@ from app.ml.language_config import SUPPORTED_LANGUAGES, detect_language
 from app.ml.preprocessing import clean_text, tokenize_text
 from app.ml.response_templates import get_response_template
 
-DEFAULT_MODELS_DIR = Path(__file__).resolve().parents[2] / "saved_models"
+DEFAULT_MODELS_DIR = Path(__file__).resolve().parents[2] / "models"
 LOW_CONFIDENCE_THRESHOLD = 0.38
 NON_EV_CONFIDENCE_THRESHOLD = 0.58
 
 EV_DOMAIN_HINTS = frozenset(
     {
-        "ev", "electric", "vehicle", "car", "scooter", "battery", "bms", "soc",
-        "charge", "charger", "charging", "wallbox", "ccs2", "rfid", "station",
-        "bill", "billing", "payment", "refund", "invoice", "wallet", "fee", "upi",
-        "app", "software", "ota", "update", "login", "bluetooth", "screen", "infotainment",
-        "motor", "brake", "braking", "regen", "limp", "stall", "power", "speed", "range",
-        "service", "maintenance", "warranty", "recall", "dealer", "repair", "technician",
+        "ev", "electric", "vehicle", "car", "scooter", "battery", "bms", "soc", "soh",
+        "charge", "charger", "charging", "wallbox", "ccs2", "rfid", "station", "plug", "cable", "port",
+        "bill", "billing", "payment", "refund", "invoice", "wallet", "fee", "upi", "gst", "tax", "money", "debited", "charged",
+        "app", "software", "ota", "update", "login", "bluetooth", "screen", "infotainment", "crash", "crashes", "frozen", "error", "code",
+        "account", "password", "email", "profile", "reset", "otp", "locked", "unlock",
+        "motor", "brake", "brakes", "braking", "regen", "limp", "stall", "stalled", "power", "speed", "range", "drains", "drain",
+        "eco", "sport", "mode", "torque", "drive", "driving",
+        "service", "servicing", "maintenance", "warranty", "recall", "dealer", "repair", "technician", "appointment", "workshop",
+        "overheat", "overheating", "thermal", "smoke", "fire", "spark", "sparks", "noise", "whining", "mcb", "trip", "trips",
     }
 )
 
@@ -237,8 +240,7 @@ class EVPredictionEngine:
 
         # 5. Low-confidence or unrelated non-EV English text fallback
         has_ev_hint = (detected_lang != "English") or any(tok in EV_DOMAIN_HINTS for tok in tokens)
-        effective_threshold = LOW_CONFIDENCE_THRESHOLD if has_ev_hint else NON_EV_CONFIDENCE_THRESHOLD
-        if cat_conf < effective_threshold:
+        if not has_ev_hint or cat_conf < LOW_CONFIDENCE_THRESHOLD:
             return PredictionResult(
                 original_message=raw_msg,
                 cleaned_message=cleaned,

@@ -15,15 +15,14 @@ engine.load_models()
 @pytest.mark.parametrize(
     "message,expected_category",
     [
-        ("Battery health report not loading and traction battery overheating.", "Battery Issues"),
-        ("RFID card not recognised at public DC fast charger and charging session failed.", "Charging Issues"),
-        ("Duplicate billing fee on my invoice and payment refund not received.", "Payment and Billing"),
-        ("Infotainment screen frozen after OTA software update and bluetooth disconnected.", "Software and Application Issues"),
-        ("Vehicle suddenly stalled and lost power on highway with limp mode warning.", "Vehicle Performance"),
-        ("Scheduled maintenance appointment at service center delayed with warranty issue.", "Service and Maintenance"),
+        ("RFID card not recognised at public DC fast charger and charging session failed.", "Charging"),
+        ("Duplicate billing fee on my invoice and payment refund not received.", "Payment or refund"),
+        ("I cannot reset my EV account password or update my login email.", "Account"),
+        ("Infotainment screen frozen after OTA software update and mobile app crashes.", "App problem"),
+        ("Battery health report not loading and traction battery overheating.", "Something else"),
     ],
 )
-def test_all_six_categories_english(message, expected_category):
+def test_all_five_categories_english(message, expected_category):
     res = engine.predict(message)
     assert res.detected_language == "English"
     assert res.predicted_category == expected_category
@@ -65,7 +64,7 @@ def test_persian_battery_drain_and_arabic_normalization():
     assert res.status == "ok"
     assert res.detected_language == "Persian"
     assert res.response_language == "Persian"
-    assert res.predicted_category == "Battery Issues"
+    assert res.predicted_category == "Something else"
     assert res.predicted_priority in {"Medium", "High"}
     assert res.predicted_sentiment == "Negative"
     assert res.category_confidence > 0.4
@@ -75,13 +74,13 @@ def test_persian_battery_drain_and_arabic_normalization():
     arabic_variant = "باتري خودروي برقي من خيلي سريع خالي ميشود؟"
     res_var = engine.predict(arabic_variant)
     assert res_var.detected_language == "Persian"
-    assert res_var.predicted_category == "Battery Issues"
+    assert res_var.predicted_category == "Something else"
 
 
 def test_different_questions_same_category_get_distinct_answers():
     r1 = engine.predict("My EV battery drains from 80% to 20% very fast.")
     r2 = engine.predict("Battery thermal overheating warning light is red and smells like smoke.")
-    assert r1.predicted_category == r2.predicted_category == "Battery Issues"
+    assert r1.predicted_category == r2.predicted_category == "Something else"
     assert r1.suggested_response != r2.suggested_response
 
 

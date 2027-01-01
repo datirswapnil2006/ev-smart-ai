@@ -36,7 +36,7 @@ class Settings:
         if origin.strip()
     ]
 
-    MODELS_DIR: Path = Path(os.getenv("MODELS_DIR", str(BACKEND_DIR / "saved_models")))
+    MODELS_DIR: Path = Path(os.getenv("MODELS_DIR", str(BACKEND_DIR / "models")))
 
 
 settings = Settings()

@@ -34,7 +34,7 @@ def test_2_battery_range_question_normal_answer():
 
 def test_3_simple_charging_problem_troubleshooting_first():
     res = engine.predict("Home wallbox charger trips the MCB when I plug in.")
-    assert res.predicted_category == "Charging Issues"
+    assert res.predicted_category == "Charging"
     assert res.ticket_intent == "troubleshooting"
     assert res.ticket_recommendation is False
     assert res.requires_confirmation is False

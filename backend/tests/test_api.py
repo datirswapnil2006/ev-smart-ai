@@ -66,7 +66,7 @@ def test_guest_access_and_protected_module_enforcement(client: TestClient):
     )
     assert guest_chat.status_code == 200
     gc = guest_chat.json()
-    assert gc["predicted_category"] == "Charging Issues"
+    assert gc["predicted_category"] == "Charging"
     assert gc["conversation_id"] == 0
 
     # Guest cannot access protected endpoints
@@ -128,17 +128,30 @@ def test_authenticated_chat_tickets_and_user_isolation(client: TestClient):
     assert client.get(f"/api/conversations/{conv_id}", headers=h2).status_code == 403
     assert len(client.get("/api/conversations", headers=h2).json()) == 0
 
-    # Customer 1 creates a ticket
+    # Customer 1 previews ML prediction, corrects category, and creates a ticket
+    preview = client.post(
+        "/api/tickets/predict",
+        json={
+            "subject": "EV not charging at home",
+            "description": "Home wallbox charger trips the MCB every time I plug in.",
+        },
+        headers=h1,
+    )
+    assert preview.status_code == 200
+    assert preview.json()["predicted_category"] == "Charging"
+
     create = client.post(
         "/api/tickets",
         json={
             "subject": "EV not charging at home",
             "description": "Home wallbox charger trips the MCB every time I plug in.",
+            "category": "Something else",  # Customer category correction
             "conversation_id": conv_id,
         },
         headers=h1,
     )
     assert create.status_code == 201
+    assert create.json()["category"] == "Something else"
     tid = create.json()["id"]
 
     # Customer 2 cannot view Customer 1's ticket
